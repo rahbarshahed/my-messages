@@ -1648,6 +1648,17 @@
       "personalRecipients": [],
       "customRecipients": [],
       "time": "2026-10-05T18:31:49.613Z"
+    },
+    {
+      "id": "0785b599-15e8-4dd1-9637-7281fae05cf4",
+      "text": "سلام\nتست",
+      "groups": [
+        "friends"
+      ],
+      "group": "friends",
+      "personalRecipients": [],
+      "customRecipients": [],
+      "time": "2026-10-19T15:40:02.198Z"
     }
   ],
   "reactions": [
