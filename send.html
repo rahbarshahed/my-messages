@@ -256,7 +256,6 @@ function getSelectedCustomTopics() {
 }
 function updateSelectionSummary() {
   var selected = getSelectedGroups();
-  var personal = getSelectedPersonalMembers();
   var custom = getSelectedCustomTopics();
   var total = selected.length + personal.length + custom.length;
   var summary = document.getElementById('selectionSummary');
@@ -370,7 +369,6 @@ async function send() {
       text: text,
       groups: selected,
       group: selected[0] || '__personal__',
-      personalRecipients: personal,
       customRecipients: custom,
       time: new Date().toISOString(),
       image: imageUrl || undefined
