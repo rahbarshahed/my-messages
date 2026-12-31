@@ -14,6 +14,21 @@
         }
       ],
       "time": "2026-12-31T17:06:19.519Z"
+    },
+    {
+      "id": "1c8e8c94-d603-4a2e-85ef-ce9015cba840",
+      "text": "هی",
+      "groups": [
+        "ekhtesasi"
+      ],
+      "group": "ekhtesasi",
+      "personalRecipients": [
+        {
+          "name": "تست2",
+          "phone": "09389226116"
+        }
+      ],
+      "time": "2026-12-31T17:10:29.572Z"
     }
   ],
   "reactions": [],
