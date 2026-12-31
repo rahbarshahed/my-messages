@@ -1,17 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09192946413",
-      "name": "مهدی سلیمانی آشتیانی",
-      "groups": [
-        "nahj",
-        "nasim1",
-        "nasim",
-        "rabetin",
-        "kheyrin",
-        "ekhtesasi"
-      ],
-      "province": "ستاد"
-    }
-  ]
+  "allowed": []
 }
