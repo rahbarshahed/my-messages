@@ -12,6 +12,14 @@
         "ekhtesasi"
       ],
       "province": "ستاد"
+    },
+    {
+      "phone": "09389226116",
+      "name": "تست2",
+      "groups": [
+        "ekhtesasi"
+      ],
+      "province": "تست"
     }
   ]
 }
