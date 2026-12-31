@@ -206,19 +206,6 @@ function renderGroups() {
   });
   html += '</div>';
 
-  if (allowedMembers.length) {
-    html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--border)"><h4 style="color:var(--primary-deep); font-weight:900; font-size:16px; margin:0 0 12px">👤 افراد اختصاصی</h4></div>';
-    html += '<div class="group-list">';
-    allowedMembers.forEach(function(m, idx) {
-      html += '<label class="checkbox-item">';
-      html += '<input type="checkbox" class="group-check personal-check" data-personal-topic="' + (m.personalTopic || '') + '" data-personal-name="' + m.name + '" value="__personal__' + idx + '">';
-      html += '<span class="check"></span>';
-      html += '<span class="label">👤 ' + m.name + '</span>';
-      html += '</label>';
-    });
-    html += '</div>';
-  }
-
   if (customCategories.length) {
     html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--purple)"><h4 style="color:var(--purple); font-weight:900; font-size:16px; margin:0 0 12px">🏢 دسته‌های سفارشی</h4></div>';
     customCategories.forEach(function(cat) {
