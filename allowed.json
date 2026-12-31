@@ -1,3 +1,12 @@
 {
-  "allowed": []
+  "allowed": [
+    {
+      "phone": "09389226116",
+      "name": "مهدی سلیمانی",
+      "groups": [
+        "nahj"
+      ],
+      "province": "ستاد"
+    }
+  ]
 }
