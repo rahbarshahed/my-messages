@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e40af">
 <title>سما — ورود</title>
@@ -132,7 +130,7 @@ form.onsubmit = async (e) => {
     localStorage.setItem('registered', 'true');
     localStorage.setItem('isAdmin', 'true');
     showStatus('ok', '✅ خوش آمدی مدیر!<br>در حال انتقال به سما...');
-    setTimeout(() => { location.href = './index.html'; }, 1200);
+    setTimeout(() => { location.href = './app.html'; }, 1200);
     return;
   }
 
@@ -161,14 +159,13 @@ form.onsubmit = async (e) => {
     localStorage.setItem('myPersonalTopic', user.personalTopic || '');
     localStorage.setItem('myProvince', user.province || '');
     localStorage.setItem('registered', 'true');
-    // فقط شماره مدیر isAdmin می‌گیرد
     if (user.phone === ADMIN_PHONE) {
       localStorage.setItem('isAdmin', 'true');
     } else {
       localStorage.removeItem('isAdmin');
     }
     showStatus('ok', `✅ خوش آمدی ${user.name}!<br>در حال انتقال به سما...`);
-    setTimeout(() => { location.href = './index.html'; }, 1200);
+    setTimeout(() => { location.href = './app.html'; }, 1200);
   } catch(e) {
     submitBtn.disabled = false;
     showStatus('err', '❌ خطا: ' + e.message);
@@ -179,10 +176,9 @@ form.onsubmit = async (e) => {
   if (localStorage.getItem('registered') === 'true' && localStorage.getItem('myName')) {
     const savedPhone = localStorage.getItem('myPhone') || '';
 
-    // مدیر همیشه مجاز است
     if (savedPhone === ADMIN_PHONE) {
       localStorage.setItem('isAdmin', 'true');
-      location.href = './index.html';
+      location.href = './app.html';
       return;
     }
 
@@ -190,13 +186,12 @@ form.onsubmit = async (e) => {
     if (ok && allowedList) {
       const user = allowedList.find(u => u.phone === savedPhone);
       if (user) {
-        // فقط شماره مدیر isAdmin می‌گیرد
         if (user.phone === ADMIN_PHONE) {
           localStorage.setItem('isAdmin', 'true');
         } else {
           localStorage.removeItem('isAdmin');
         }
-        location.href = './index.html';
+        location.href = './app.html';
         return;
       } else {
         localStorage.clear();
