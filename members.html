@@ -3,327 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>سامانه پیام‌رسان سما — مدیریت اعضا</title>
+<title>مدیریت اعضا — سما</title>
 <link rel="manifest" href="admin-manifest.json">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مدیریت اعضا سما">
-<meta name="theme-color" content="#1e40af">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-  :root{
-    --primary:#1e40af; --primary-2:#3b82f6; --primary-deep:#1e3a8a;
-    --text:#0c1e3e; --muted:#64748b; --border:#bfdbfe; --border-strong:#93c5fd;
-    --ok:#16a34a; --err:#dc2626; --purple:#7c3aed;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%}
-  body{
-    font-family:Vazirmatn,system-ui,sans-serif; font-size:17px;
-    background:radial-gradient(1200px 600px at 100% -10%, #93c5fd 0%, transparent 55%),
-      radial-gradient(900px 500px at -10% 110%, #bfdbfe 0%, transparent 55%),
-      linear-gradient(160deg,#dbeafe 0%, #eff6ff 45%, #fff 100%);
-    background-attachment:fixed; color:var(--text);
-    padding:28px 20px 60px; line-height:1.75; min-height:100vh;
-  }
-  .wrap{max-width:900px; margin:0 auto}
-  .header{text-align:center; margin-bottom:24px}
-  .header .icon{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:80px; height:80px; border-radius:24px;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    color:#fff; font-size:38px;
-    box-shadow:0 16px 40px rgba(30,64,175,.35); margin-bottom:14px;
-  }
-  .header h1{
-    font-size:28px; margin:0 0 6px; font-weight:900;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .header .subtitle{color:var(--muted); font-size:15px; font-weight:600}
-  .card{
-    background:#fff; border:1px solid var(--border);
-    border-radius:24px; padding:28px 24px;
-    box-shadow:0 12px 40px rgba(30,64,175,.15);
-    position:relative; overflow:hidden;
-  }
-  .card::before{
-    content:''; position:absolute; top:0; right:0; left:0; height:5px;
-    background:linear-gradient(90deg,#1e40af,#3b82f6,#60a5fa);
-  }
-  .nav-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:22px}
-  @media(max-width:640px){.nav-row{grid-template-columns:1fr}}
-  .nav-btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    padding:14px 16px; border-radius:14px;
-    font-family:inherit; font-size:15px; font-weight:800;
-    text-decoration:none; cursor:pointer; border:none;
-    transition:all .25s ease; text-align:center;
-  }
-  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; box-shadow:0 6px 18px rgba(30,64,175,.35)}
-  .nav-btn.ghost{background:#f0f7ff; color:var(--primary-deep); border:2px solid var(--border)}
-  .token-card{
-    background:linear-gradient(135deg,#ecfdf5,#d1fae5);
-    border:2px solid #6ee7b7; border-radius:16px; padding:16px 20px;
-    display:flex; justify-content:space-between; align-items:center;
-    gap:14px; flex-wrap:wrap; margin-bottom:22px;
-  }
+  body{font-family:Vazirmatn,sans-serif;background:linear-gradient(160deg,#dbeafe,#eff6ff 45%,#fff);color:#0c1e3e;padding:24px;margin:0;line-height:1.8;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto}
+  .header{text-align:center;margin-bottom:20px}
+  .header h1{font-size:26px;margin:0;font-weight:900;color:#1e40af}
+  .header .sub{color:#64748b;font-size:14px;font-weight:600}
+  .card{background:#fff;border:1px solid #bfdbfe;border-radius:20px;padding:24px;box-shadow:0 12px 40px rgba(30,64,175,.15)}
+  .nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+  .nav a{padding:12px;border-radius:12px;text-align:center;text-decoration:none;font-weight:800;font-size:14px}
+  .nav a.p{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff}
+  .nav a.g{background:#f0f7ff;color:#1e3a8a;border:2px solid #bfdbfe}
+  .token-card{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
   .token-card[hidden]{display:none}
-  .token-card .info{display:flex; align-items:center; gap:10px; font-weight:800; color:#047857; font-size:16px}
-  .token-card .logout-btn{
-    background:transparent; color:#047857; border:2px solid #047857;
-    padding:8px 18px; font-size:14px; font-weight:800; border-radius:10px;
-    font-family:inherit; cursor:pointer;
-  }
+  .token-card .info{color:#047857;font-weight:800;font-size:15px}
+  .token-card button{background:transparent;color:#047857;border:2px solid #047857;padding:6px 14px;border-radius:8px;font-family:inherit;font-weight:800;cursor:pointer}
   .token-form[hidden]{display:none}
-  .token-form label{display:block; margin:0 0 10px; font-size:16px; font-weight:800}
-  .token-input{
-    width:100%; padding:16px 20px; background:#f0f7ff;
-    border:2.5px solid var(--border); color:var(--text); border-radius:14px;
-    font-family:inherit; font-size:17px;
-  }
-  .btn-save{
-    padding:14px 24px; border-radius:14px;
-    background:linear-gradient(135deg,#16a34a,#15803d);
-    color:#fff; border:none; font-family:inherit; font-size:16px; font-weight:800;
-    cursor:pointer; white-space:nowrap;
-    box-shadow:0 6px 18px rgba(22,163,74,.35); transition:all .2s;
-  }
-  .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:20px}
-  .search-input{
-    flex:1; min-width:200px; padding:14px 18px;
-    background:#f0f7ff; border:2px solid var(--border);
-    border-radius:14px; font-family:inherit; font-size:16px; font-weight:600;
-  }
-  .btn-add{
-    padding:14px 24px; border-radius:14px;
-    background:linear-gradient(135deg,#16a34a,#15803d);
-    color:#fff; border:none; font-family:inherit; font-size:16px; font-weight:800;
-    cursor:pointer; white-space:nowrap;
-    box-shadow:0 6px 18px rgba(22,163,74,.35); transition:all .2s;
-  }
-  .stats-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px}
-  .stat-pill{
-    background:#f0f7ff; border:1.5px solid var(--border);
-    padding:10px 18px; border-radius:12px;
-    font-size:14px; font-weight:800; color:var(--primary-deep);
-  }
-  .member-card{
-    background:#fff; border:2px solid var(--border);
-    border-radius:16px; padding:18px 20px; margin-bottom:12px;
-    transition:all .2s ease;
-  }
-  .member-card:hover{
-    border-color:var(--primary);
-    box-shadow:0 8px 22px rgba(30,64,175,.12);
-    transform:translateY(-1px);
-  }
-  .member-header{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:12px; flex-wrap:wrap; margin-bottom:10px;
-  }
-  .member-name{
-    display:flex; align-items:center; gap:10px;
-    font-size:18px; font-weight:900; color:var(--primary-deep);
-  }
-  .member-name .avatar{
-    width:44px; height:44px; border-radius:50%;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    color:#fff; display:flex; align-items:center; justify-content:center;
-    font-size:20px; font-weight:900;
-  }
-  .member-actions{display:flex; gap:8px}
-  .icon-btn{
-    width:38px; height:38px; border-radius:10px; border:none;
-    display:inline-flex; align-items:center; justify-content:center;
-    cursor:pointer; font-size:16px; transition:all .2s;
-  }
-  .icon-btn.invite{background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#fff}
-  .icon-btn.edit{background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff}
-  .icon-btn.delete{background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff}
-  .icon-btn:hover{transform:scale(1.1)}
-  .member-info{
-    display:flex; gap:16px; flex-wrap:wrap;
-    font-size:14px; color:var(--muted); font-weight:600; margin-bottom:10px;
-  }
-  .member-info .phone{
-    color:var(--primary); font-family:'Courier New',monospace;
-    letter-spacing:2px; font-weight:800;
-  }
-  .member-groups{display:flex; gap:6px; flex-wrap:wrap}
-  .group-tag{
-    background:linear-gradient(135deg,#dbeafe,#bfdbfe);
-    color:var(--primary-deep);
-    padding:4px 12px; border-radius:999px;
-    font-size:13px; font-weight:800;
-    border:1px solid var(--border-strong);
-  }
-  .group-tag.custom{
-    background:linear-gradient(135deg,#f3e8ff,#e9d5ff);
-    color:var(--purple);
-    border-color:#d8b4fe;
-  }
-  .empty{
-    text-align:center; padding:60px 20px;
-    color:var(--muted); font-size:17px; font-weight:600;
-  }
-  .empty::before{content:'👥'; display:block; font-size:70px; margin-bottom:14px; opacity:.4}
-  .modal-backdrop{
-    display:none; position:fixed; inset:0; z-index:100;
-    background:rgba(12,30,62,.6); backdrop-filter:blur(6px);
-    justify-content:center; align-items:center; padding:16px; overflow-y:auto;
-  }
+  .token-form label{display:block;font-weight:800;margin-bottom:8px}
+  .token-form input{width:100%;padding:14px;background:#f0f7ff;border:2px solid #bfdbfe;border-radius:12px;font-family:inherit;font-size:16px}
+  .token-form button{margin-top:12px;padding:14px 24px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+  .toolbar{display:flex;gap:10px;margin-bottom:16px}
+  .toolbar input{flex:1;padding:12px 16px;background:#f0f7ff;border:2px solid #bfdbfe;border-radius:12px;font-family:inherit;font-size:15px}
+  .toolbar button{padding:12px 20px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
+  .stats{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .stat{background:#f0f7ff;border:1px solid #bfdbfe;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:800;color:#1e3a8a}
+  .member{background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .member .info{flex:1;min-width:200px}
+  .member .name{font-weight:900;font-size:17px;color:#1e3a8a}
+  .member .phone{font-family:monospace;color:#1e40af;font-weight:700;font-size:14px}
+  .member .province{color:#64748b;font-size:13px}
+  .member .groups{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .member .tag{background:#dbeafe;border:1px solid #93c5fd;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#1e3a8a}
+  .member .actions{display:flex;gap:6px}
+  .member .actions button{width:36px;height:36px;border-radius:10px;border:none;cursor:pointer;font-size:15px}
+  .btn-edit{background:#f59e0b;color:#fff}
+  .btn-del{background:#ef4444;color:#fff}
+  .empty{text-align:center;padding:40px;color:#64748b;font-weight:700}
+  .modal-backdrop{display:none;position:fixed;inset:0;z-index:100;background:rgba(12,30,62,.6);justify-content:center;align-items:center;padding:16px;overflow-y:auto}
   .modal-backdrop.show{display:flex}
-  .modal{
-    background:#fff; border-radius:20px; padding:24px 22px;
-    max-width:560px; width:100%; max-height:92vh; overflow-y:auto;
-    box-shadow:0 24px 80px rgba(12,30,62,.4);
-  }
-  .modal h3{font-size:20px; margin:0 0 18px; color:var(--primary-deep); font-weight:900}
+  .modal{background:#fff;border-radius:18px;padding:24px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto}
+  .modal h3{margin:0 0 16px;color:#1e40af;font-size:20px}
   .modal .field{margin-bottom:14px}
-  .modal label{display:block; margin-bottom:6px; font-size:14px; font-weight:800}
-  .modal input{
-    width:100%; padding:13px 16px; background:#f0f7ff;
-    border:2.5px solid var(--border); color:var(--text); border-radius:12px;
-    font-family:inherit; font-size:16px; font-weight:600;
-  }
-  .phone-input{font-family:'Courier New',monospace; letter-spacing:3px; text-align:center; font-weight:800; font-size:18px}
-  .group-selector{
-    border:2px solid var(--border); border-radius:14px;
-    padding:12px; background:#f8fbff;
-  }
-  .checkboxes-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:6px}
-  .checkbox-item{
-    display:flex; align-items:center; gap:8px; padding:8px 10px;
-    background:#fff; border:1.5px solid transparent; border-radius:10px;
-    cursor:pointer; font-size:13px; font-weight:600; user-select:none;
-  }
-  .checkbox-item input{display:none}
-  .checkbox-item .check{
-    width:20px; height:20px; border:2px solid var(--border-strong);
-    border-radius:6px; display:flex; align-items:center; justify-content:center;
-    background:#fff; flex-shrink:0;
-  }
-  .checkbox-item .check::after{content:'✓'; color:#fff; font-weight:900; font-size:13px; opacity:0}
-  .checkbox-item input:checked + .check{background:linear-gradient(135deg,#1e40af,#3b82f6); border-color:transparent}
-  .checkbox-item input:checked + .check::after{opacity:1}
-  .checkbox-item:has(input:checked){background:linear-gradient(135deg,#dbeafe,#bfdbfe); border-color:var(--primary)}
-  .modal .actions{display:flex; gap:10px; margin-top:18px; justify-content:flex-end}
-  .modal .actions button{padding:13px 22px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; border:none}
-  .modal .cancel{background:transparent; color:var(--muted); border:2px solid var(--border-strong)}
-  .modal .save{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; box-shadow:0 6px 18px rgba(30,64,175,.35)}
-  .modal .save:disabled{opacity:.5; cursor:not-allowed}
-  .modal .err-msg{color:#dc2626; font-size:14px; font-weight:700; margin-top:10px; text-align:center; min-height:20px}
-  .toast{
-    position:fixed; bottom:30px; left:50%;
-    transform:translateX(-50%) translateY(120%);
-    background:linear-gradient(135deg,#16a34a,#15803d);
-    color:#fff; padding:16px 28px; border-radius:16px;
-    font-size:16px; font-weight:800; z-index:200;
-    transition:transform .3s ease; max-width:90%; text-align:center;
-  }
+  .modal label{display:block;font-weight:800;margin-bottom:6px;font-size:14px}
+  .modal input{width:100%;padding:12px;background:#f0f7ff;border:2px solid #bfdbfe;border-radius:10px;font-family:inherit;font-size:15px}
+  .group-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .group-item{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f0f7ff;border:2px solid #bfdbfe;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700}
+  .group-item input{display:none}
+  .group-item .box{width:20px;height:20px;border:2px solid #93c5fd;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff}
+  .group-item .box::after{content:'✓';color:#fff;font-weight:900;font-size:13px;opacity:0}
+  .group-item input:checked + .box{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
+  .group-item input:checked + .box::after{opacity:1}
+  .group-item:has(input:checked){background:#dbeafe;border-color:#1e40af}
+  .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .modal .actions button{padding:12px 20px;border-radius:10px;border:none;font-family:inherit;font-weight:800;cursor:pointer}
+  .modal .cancel{background:transparent;color:#64748b;border:2px solid #93c5fd}
+  .modal .save{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff}
+  .modal .save:disabled{opacity:.5;cursor:not-allowed}
+  .err{color:#dc2626;font-weight:800;font-size:14px;text-align:center;margin-top:8px}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120%);background:#16a34a;color:#fff;padding:14px 24px;border-radius:12px;font-weight:800;z-index:200;transition:transform .3s}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .toast.err{background:linear-gradient(135deg,#ef4444,#dc2626)}
-  @media(max-width:480px){
-    body{padding:16px 12px 40px; font-size:15px}
-    .header .icon{width:64px; height:64px; font-size:30px; border-radius:20px}
-    .header h1{font-size:22px}
-    .card{padding:18px 14px; border-radius:18px}
-    .nav-row{grid-template-columns:1fr; gap:8px}
-    .nav-btn{padding:12px 14px; font-size:14px}
-    .toolbar{gap:8px}
-    .search-input{padding:12px 14px; font-size:14px; min-width:auto; width:100%}
-    .btn-add{padding:12px 18px; font-size:14px; width:100%}
-    .modal-backdrop{padding:8px}
-    .modal{padding:18px 14px; border-radius:16px}
-    .modal h3{font-size:18px; margin-bottom:14px}
-    .modal label{font-size:13px}
-    .modal input{padding:11px 13px; font-size:15px}
-    .checkboxes-grid{grid-template-columns:1fr; gap:5px}
-    .modal .actions{flex-direction:column-reverse; gap:8px}
-    .modal .actions button{width:100%; padding:13px}
-    .icon-btn{width:34px; height:34px; font-size:14px}
-    .member-card{padding:14px 14px}
-    .member-name{font-size:16px}
-    .member-name .avatar{width:38px; height:38px; font-size:17px}
-  }
+  .toast.err{background:#dc2626}
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <div class="header">
-    <div class="icon">👥</div>
+    <div style="font-size:40px">👥</div>
     <h1>مدیریت اعضا</h1>
-    <div class="subtitle">سامانه پیام‌رسان سما — نسخه ۶/۱۱</div>
+    <div class="sub">سامانه پیام‌رسان سما</div>
   </div>
-
   <div class="card">
-
-    <div class="nav-row">
-      <a href="./send.html" class="nav-btn primary">⚙️ پنل ادمین</a>
-      <a href="./stats.html" class="nav-btn ghost">📊 صفحه آمار</a>
-      <a href="./index.html" class="nav-btn ghost">🌐 نمایش پیام‌ها</a>
+    <div class="nav">
+      <a href="./send.html" class="p">👑 پنل ادمین</a>
+      <a href="./stats.html" class="g">📊 صفحه آمار</a>
+      <a href="./index.html" class="g">🌐 نمایش پیام‌ها</a>
     </div>
-
-    <div class="token-card" id="tokenSaved" hidden>
-      <div class="info"><span>✅ توکن ذخیره شده</span></div>
-      <button class="logout-btn" onclick="logout()">خروج</button>
+    <div class="token-card" id="tokenCard" hidden>
+      <div class="info">✅ توکن ذخیره شده</div>
+      <button id="logoutBtn">خروج</button>
     </div>
-
     <div class="token-form" id="tokenForm">
       <label>🔑 توکن گیت‌هاب</label>
-      <input type="password" id="token" class="token-input" placeholder="github_pat_...">
-      <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-        <button class="btn-save" id="saveTokenBtn">💾 ذخیره توکن</button>
-        <a href="https://github.com/settings/tokens?type=beta" target="_blank"
-           style="color:#2563eb; font-size:14px; font-weight:700">ساخت توکن ↗</a>
-      </div>
-      <div id="tokenMsg" style="margin-top:10px; font-weight:700"></div>
+      <input type="password" id="tokenInput" placeholder="ghp_... یا github_pat_...">
+      <button id="saveTokenBtn">💾 ذخیره توکن</button>
+      <div id="tokenMsg" style="margin-top:8px"></div>
     </div>
-
-    <div class="toolbar" id="toolbar" hidden>
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 جستجو (نام یا شماره)...">
-      <button class="btn-add" onclick="openAddModal()">➕ افزودن عضو</button>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="🔍 جستجو...">
+      <button id="addBtn">➕ افزودن عضو</button>
     </div>
-
-    <div class="stats-bar" id="statsBar" hidden></div>
+    <div class="stats" id="statsBar"></div>
     <div id="membersList"></div>
-
   </div>
 </div>
 
-<div class="modal-backdrop" id="memberModal">
+<div class="modal-backdrop" id="modal">
   <div class="modal">
-    <h3 id="modalTitle">➕ افزودن عضو جدید</h3>
-
+    <h3 id="modalTitle">➕ افزودن عضو</h3>
     <div class="field">
       <label>👤 نام و نام خانوادگی *</label>
-      <input type="text" id="memberName" placeholder="مثلاً: احمد رضایی">
+      <input type="text" id="fName">
     </div>
-
     <div class="field">
       <label>📞 شماره موبایل * (۱۱ رقم)</label>
-      <input type="tel" id="memberPhone" class="phone-input" placeholder="09123456789" maxlength="11" inputmode="numeric">
+      <input type="tel" id="fPhone" maxlength="11" inputmode="numeric">
     </div>
-
     <div class="field">
       <label>📍 استان (اختیاری)</label>
-      <input type="text" id="memberProvince" placeholder="مثلاً: تهران">
+      <input type="text" id="fProvince">
     </div>
-
-    <input type="hidden" id="memberTopic" value="__auto__">
-
     <div class="field">
-      <label>📁 گروه‌ها * (حداقل یکی)</label>
-      <div class="group-selector" id="groupSelector"></div>
+      <label>📁 گروه‌ها *</label>
+      <div class="group-list" id="fGroups"></div>
     </div>
-
-    <div class="err-msg" id="modalErr"></div>
-
+    <div id="modalErr" class="err"></div>
     <div class="actions">
-      <button class="cancel" onclick="closeModal()">لغو</button>
-      <button class="save" id="modalSaveBtn" onclick="saveMember()" disabled>💾 ذخیره</button>
+      <button class="cancel" id="cancelBtn">لغو</button>
+      <button class="save" id="saveBtn" disabled>💾 ذخیره</button>
     </div>
   </div>
 </div>
@@ -332,355 +132,206 @@
 
 <script src="config.js"></script>
 <script>
-(function() {
-'use strict';
+const C = window.CONFIG;
+const API = `https://api.github.com/repos/${C.owner}/${C.repo}/contents`;
+const ALLOWED_PATH = 'allowed.json';
+const RAW_ALLOWED = `https://raw.githubusercontent.com/${C.owner}/${C.repo}/${C.branch}/allowed.json`;
+const TOKEN_KEY = 'gh_token';
 
-var C = window.CONFIG;
-var TOKEN_KEY = 'gh_token';
-var ALLOWED_PATH = 'allowed.json';
-var RAW_ALLOWED = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/allowed.json';
-var RAW_CATS = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/categories.json';
-var API = 'https://api.github.com/repos/' + C.owner + '/' + C.repo + '/contents';
+let members = [];
+let editingIndex = -1;
+let allowedList = null;
 
-var members = [];
-var customCategories = [];
-var editingIndex = -1;
+const $ = id => document.getElementById(id);
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
 
 function b64decode(b64) {
-  var bin = atob(b64.replace(/\n/g, ''));
-  return new TextDecoder().decode(Uint8Array.from(bin, function(c) { return c.charCodeAt(0); }));
+  const bin = atob(b64.replace(/\n/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
 }
-function b64encodeStr(s) {
-  var bytes = new TextEncoder().encode(s);
-  var bin = '';
-  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin);
 }
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+
+function showToast(msg, isError) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' err' : '');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function updateTokenUI() {
+  const has = !!getToken();
+  $('tokenCard').hidden = !has;
+  $('tokenForm').hidden = has;
+}
+
+async function saveToGitHub(commitMsg) {
+  if (!getToken()) throw new Error('توکن موجود نیست');
+  const r = await fetch(`${API}/${ALLOWED_PATH}?t=${Date.now()}`, {
+    headers: { Authorization: 'token ' + getToken() }
   });
-}
+  if (!r.ok) throw new Error(`خطا در خواندن فایل: ${r.status}`);
+  const j = await r.json();
 
-function copyText(text) {
-  if (!text) return;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(function() {
-      showToast('✅ کپی شد');
-    }).catch(function() { fallbackCopy(text); });
-  } else {
-    fallbackCopy(text);
+  const putR = await fetch(`${API}/${ALLOWED_PATH}`, {
+    method: 'PUT',
+    headers: { Authorization: 'token ' + getToken(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: commitMsg,
+      content: b64encode(JSON.stringify({ allowed: members }, null, 2)),
+      sha: j.sha
+    })
+  });
+  if (!putR.ok) {
+    const errText = await putR.text();
+    throw new Error(`ذخیره نشد (${putR.status}): ${errText.slice(0, 100)}`);
   }
-}
-function fallbackCopy(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast('✅ کپی شد'); }
-  catch(e) { showToast('❌ خطا', true); }
-  document.body.removeChild(ta);
-}
-
-async function loadCustomCategories() {
-  try {
-    var res = await fetch(RAW_CATS + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    var data = await res.json();
-    customCategories = data.categories || [];
-  } catch(e) { console.warn(e); }
 }
 
 async function loadMembers() {
-  var list = document.getElementById('membersList');
-  list.innerHTML = '<div style="text-align:center;padding:40px;color:#64748b">⏳ در حال بارگذاری...</div>';
+  const list = $('membersList');
+  list.innerHTML = '<div class="empty">⏳ در حال بارگذاری...</div>';
   try {
-    await loadCustomCategories();
-    var r = await fetch(RAW_ALLOWED + '?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(`${RAW_ALLOWED}?t=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    var data = await r.json();
+    const data = await r.json();
     members = data.allowed || [];
     renderMembers();
   } catch(e) {
-    list.innerHTML = '<div style="text-align:center;padding:40px;color:#dc2626;font-weight:700">❌ خطا: ' + esc(e.message) + '</div>';
+    list.innerHTML = `<div class="empty err">❌ خطا: ${e.message}</div>`;
   }
 }
 
 function renderMembers() {
-  var list = document.getElementById('membersList');
-  var search = (document.getElementById('searchInput').value || '').trim();
-
-  var filtered = members;
+  const search = ($('searchInput').value || '').trim().toLowerCase();
+  let filtered = members;
   if (search) {
-    filtered = members.filter(function(m) {
-      return (m.name || '').indexOf(search) !== -1 || (m.phone || '').indexOf(search) !== -1;
-    });
+    filtered = members.filter(m =>
+      (m.name || '').toLowerCase().includes(search) ||
+      (m.phone || '').includes(search)
+    );
   }
 
-  document.getElementById('statsBar').innerHTML =
-    '<div class="stat-pill">👥 کل: ' + members.length + ' نفر</div>' +
-    '<div class="stat-pill">🔍 نمایش: ' + filtered.length + ' نفر</div>';
+  $('statsBar').innerHTML = `
+    <div class="stat">👥 کل: ${members.length} نفر</div>
+    <div class="stat">🔍 نمایش: ${filtered.length} نفر</div>
+  `;
 
   if (!filtered.length) {
-    list.innerHTML = search ? '<div class="empty">نتیجه‌ای یافت نشد</div>' : '<div class="empty">هنوز عضوی اضافه نشده</div>';
+    $('membersList').innerHTML = '<div class="empty">عضوی یافت نشد</div>';
     return;
   }
 
-  list.innerHTML = filtered.map(function(m) {
-    var realIndex = members.indexOf(m);
-    var initial = (m.name || '?')[0];
-    var groupsHtml = (m.groups || []).map(function(g) {
-      if (C.groups[g]) {
-        return '<span class="group-tag">' + C.groups[g].emoji + ' ' + C.groups[g].name + '</span>';
-      }
-      if (g.indexOf('__cat__') === 0) {
-        var catId = g.substring(7);
-        var cat = customCategories.find(function(c) { return c.id === catId; });
-        if (cat) return '<span class="group-tag custom">📢 کل ' + cat.name + '</span>';
-      }
-      for (var ci = 0; ci < customCategories.length; ci++) {
-        var sub = (customCategories[ci].subcategories || []).find(function(s) { return s.id === g; });
-        if (sub) return '<span class="group-tag custom">' + (sub.emoji || '👤') + ' ' + sub.name + '</span>';
-      }
-      return '<span class="group-tag">' + esc(g) + '</span>';
+  $('membersList').innerHTML = filtered.map(m => {
+    const idx = members.indexOf(m);
+    const groupsHtml = (m.groups || []).map(g => {
+      const gr = C.groups[g];
+      return gr ? `<span class="tag">${gr.emoji} ${gr.name}</span>` : `<span class="tag">${g}</span>`;
     }).join('');
 
-    return '<div class="member-card">' +
-      '<div class="member-header">' +
-        '<div class="member-name">' +
-          '<div class="avatar">' + esc(initial) + '</div>' +
-          '<span>' + esc(m.name || 'بدون نام') + '</span>' +
-        '</div>' +
-        '<div class="member-actions">' +
-          '<button class="icon-btn invite" onclick="openInviteModal(' + realIndex + ')" title="دعوت‌نامه">📱</button>' +
-          '<button class="icon-btn edit" onclick="editMember(' + realIndex + ')" title="ویرایش">✏</button>' +
-          '<button class="icon-btn delete" onclick="deleteMember(' + realIndex + ')" title="حذف">🗑</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="member-info">' +
-        (m.phone ? '<div>📞 <span class="phone">' + esc(m.phone) + '</span></div>' : '') +
-        (m.province ? '<div>📍 ' + esc(m.province) + '</div>' : '') +
-      '</div>' +
-      '<div class="member-groups">' + (groupsHtml || '<span style="color:#94a3b8">بدون گروه</span>') + '</div>' +
-    '</div>';
+    return `
+      <div class="member">
+        <div class="info">
+          <div class="name">${m.name || 'بدون نام'}</div>
+          <div class="phone">📞 ${m.phone || ''}</div>
+          ${m.province ? `<div class="province">📍 ${m.province}</div>` : ''}
+          <div class="groups">${groupsHtml || '<span class="tag">بدون گروه</span>'}</div>
+        </div>
+        <div class="actions">
+          <button class="btn-edit" onclick="editMember(${idx})" title="ویرایش">✏️</button>
+          <button class="btn-del" onclick="deleteMember(${idx})" title="حذف">🗑️</button>
+        </div>
+      </div>
+    `;
   }).join('');
 }
 
-function renderGroupSelector(selected) {
-  selected = selected || [];
-  var sel = document.getElementById('groupSelector');
-
-  var html = '';
-
-  // جستجوی گروه
-  html += '<div style="margin-bottom:12px">' +
-    '<input type="text" id="groupSearch" placeholder="🔍 جستجوی گروه..." ' +
-    'style="width:100%; padding:12px 16px; background:#fff; border:2px solid #bfdbfe; color:#0c1e3e; border-radius:12px; font-family:inherit; font-size:15px; box-sizing:border-box; font-weight:600;" ' +
-    'oninput="filterGroups(this.value)">' +
-  '</div>';
-
-  // باکس انتخاب‌شده‌ها
-  html += '<div id="selectedGroupsBox" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe); border:2px solid #1e40af; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:13px; font-weight:700; color:#1e3a8a; min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">' +
-    '<span style="color:#64748b">هنوز گروهی انتخاب نشده</span>' +
-  '</div>';
-
-  // لیست ۶ دسته جدید (به صورت ساده، بدون تب‌های قدیمی)
-  html += '<div class="checkboxes-grid">';
-  Object.keys(C.groups).forEach(function(key) {
-    if (key === 'admin') return; // ادمین در لیست مخاطبین نباشد
-    var g = C.groups[key];
-    var checked = selected.indexOf(key) !== -1 ? 'checked' : '';
-    html += '<label class="checkbox-item" data-name="' + esc(g.name) + '" data-key="' + esc(key) + '">' +
-      '<input type="checkbox" class="group-check" value="' + key + '" ' + checked + ' onchange="updateSelectedBox()">' +
-      '<span class="check"></span>' +
-      '<span class="label">' + g.emoji + ' ' + g.name + '</span>' +
-    '</label>';
-  });
-  html += '</div>';
-
-  // دسته‌های سفارشی (اگر وجود داشته باشن)
-  if (customCategories.length) {
-    html += '<div style="margin:16px 0 8px; padding-top:12px; border-top:2px dashed #7c3aed"><h4 style="color:#7c3aed; font-weight:900; font-size:14px; margin:0 0 10px">🏢 دسته‌های سفارشی</h4></div>';
-    customCategories.forEach(function(cat) {
-      var catKey = '__cat__' + cat.id;
-      var catChecked = selected.indexOf(catKey) !== -1 ? 'checked' : '';
-      html += '<div class="checkboxes-grid" style="margin-bottom:8px">';
-      html += '<label class="checkbox-item" data-name="کل ' + esc(cat.name) + '" data-key="' + esc(catKey) + '" style="background:rgba(124,58,237,.08)">' +
-        '<input type="checkbox" class="group-check" value="' + catKey + '" ' + catChecked + ' onchange="toggleCustomCat(\'' + cat.id + '\', this.checked)">' +
-        '<span class="check"></span>' +
-        '<span class="label">📢 کل ' + cat.name + '</span>' +
-      '</label>';
-      (cat.subcategories || []).forEach(function(sub) {
-        var checked = selected.indexOf(sub.id) !== -1 ? 'checked' : '';
-        html += '<label class="checkbox-item" data-name="' + esc(sub.name) + '" data-key="' + esc(sub.id) + '">' +
-          '<input type="checkbox" class="group-check custom-sub-check" data-custom-cat="' + cat.id + '" value="' + sub.id + '" ' + checked + ' onchange="updateCustomCatFromSubs(\'' + cat.id + '\'); updateSelectedBox()">' +
-          '<span class="check"></span>' +
-          '<span class="label">' + (sub.emoji || '👤') + ' ' + sub.name + '</span>' +
-        '</label>';
-      });
-      html += '</div>';
-    });
-  }
-
-  sel.innerHTML = html;
-  updateSelectedBox();
-}
-function toggleGroupCat(catId) {
-  var el = document.getElementById(catId);
-  var arrow = document.querySelector('.cat-arrow-' + catId);
-  if (!el) return;
-  if (el.style.display === 'none' || !el.style.display) {
-    el.style.display = 'block';
-    if (arrow) arrow.style.transform = 'rotate(180deg)';
-  } else {
-    el.style.display = 'none';
-    if (arrow) arrow.style.transform = 'rotate(0)';
-  }
-}
-
-function toggleCustomCat(catId, isChecked) {
-  document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]').forEach(function(s) {
-    s.checked = isChecked;
-  });
-  updateSelectedBox();
-}
-
-function updateCustomCatFromSubs(catId) {
-  var allSubs = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]');
-  var allChecked = Array.from(allSubs).every(function(s) { return s.checked; });
-  var catCheckbox = document.querySelector('.group-check[value="__cat__' + catId + '"]');
-  if (catCheckbox) catCheckbox.checked = allChecked;
-}
-
-function filterGroups(query) {
-  var q = (query || '').trim().toLowerCase();
-  document.querySelectorAll('.checkbox-item').forEach(function(item) {
-    var name = (item.dataset.name || '').toLowerCase();
-    var key = (item.dataset.key || '').toLowerCase();
-    if (!q || name.indexOf(q) !== -1 || key.indexOf(q) !== -1) {
-      item.style.display = '';
-    } else {
-      item.style.display = 'none';
-    }
-  });
-  if (q) {
-    document.querySelectorAll('.group-cat > div:last-child').forEach(function(div) {
-      if (div.id) div.style.display = 'block';
-    });
-  }
-}
-
-function updateSelectedBox() {
-  var box = document.getElementById('selectedGroupsBox');
-  if (!box) return;
-
-  var selected = getSelectedGroups();
-  if (!selected.length) {
-    box.innerHTML = '<span style="color:#64748b">هنوز گروهی انتخاب نشده</span>';
-    updateSaveBtn();
-    return;
-  }
-
-  var names = selected.map(function(key) {
-    if (C.groups[key]) return C.groups[key].emoji + ' ' + C.groups[key].name;
-    if (key.indexOf('__cat__') === 0) {
-      var catId = key.substring(7);
-      var cat = customCategories.find(function(c) { return c.id === catId; });
-      if (cat) return '📢 کل ' + cat.name;
-    }
-    for (var i = 0; i < customCategories.length; i++) {
-      var sub = (customCategories[i].subcategories || []).find(function(s) { return s.id === key; });
-      if (sub) return (sub.emoji || '👤') + ' ' + sub.name;
-    }
-    return key;
-  });
-
-  box.innerHTML = names.map(function(n) {
-    return '<span style="background:#fff; padding:3px 10px; border-radius:999px; border:1px solid #93c5fd;">' + n + '</span>';
-  }).join('');
-
-  updateSaveBtn();
+function renderGroupSelector(selected = []) {
+  const html = Object.entries(C.groups)
+    .filter(([k]) => k !== 'admin')
+    .map(([key, g]) => `
+      <label class="group-item">
+        <input type="checkbox" value="${key}" ${selected.includes(key) ? 'checked' : ''}>
+        <span class="box"></span>
+        <span>${g.emoji} ${g.name}</span>
+      </label>
+    `).join('');
+  $('fGroups').innerHTML = html;
+  $('fGroups').querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateSaveBtn));
 }
 
 function getSelectedGroups() {
-  return Array.from(document.querySelectorAll('.group-check:checked')).map(function(x) { return x.value; });
+  return Array.from($('fGroups').querySelectorAll('input:checked')).map(x => x.value);
 }
 
 function updateSaveBtn() {
-  var name = document.getElementById('memberName').value.trim();
-  var phone = document.getElementById('memberPhone').value.trim();
-  var groups = getSelectedGroups();
-  var btn = document.getElementById('modalSaveBtn');
-  var ok = name.length >= 2 && /^09\d{9}$/.test(phone) && groups.length > 0;
-  btn.disabled = !ok;
+  const name = $('fName').value.trim();
+  const phone = $('fPhone').value.trim();
+  const groups = getSelectedGroups();
+  $('saveBtn').disabled = !(name.length >= 2 && /^09\d{9}$/.test(phone) && groups.length > 0);
 }
 
+['fName', 'fPhone', 'fProvince'].forEach(id => {
+  $(id).addEventListener('input', updateSaveBtn);
+});
+
 function openAddModal() {
-  if (!getToken()) { showToast('❌ اول توکن رو وارد کن', true); return; }
   editingIndex = -1;
-  document.getElementById('modalTitle').textContent = '➕ افزودن عضو جدید';
-  document.getElementById('memberName').value = '';
-  document.getElementById('memberPhone').value = '';
-  document.getElementById('memberProvince').value = '';
-  document.getElementById('memberTopic').value = '__auto__';
-  document.getElementById('modalErr').textContent = '';
+  $('modalTitle').textContent = '➕ افزودن عضو';
+  $('fName').value = '';
+  $('fPhone').value = '';
+  $('fProvince').value = '';
+  $('modalErr').textContent = '';
   renderGroupSelector([]);
   updateSaveBtn();
-  document.getElementById('memberModal').classList.add('show');
-  setTimeout(function() { document.getElementById('memberName').focus(); }, 100);
+  $('modal').classList.add('show');
+  setTimeout(() => $('fName').focus(), 100);
 }
 
 function editMember(index) {
-  if (!getToken()) { showToast('❌ اول توکن رو وارد کن', true); return; }
   editingIndex = index;
-  var m = members[index];
-  document.getElementById('modalTitle').textContent = '✏ ویرایش: ' + m.name;
-  document.getElementById('memberName').value = m.name || '';
-  document.getElementById('memberPhone').value = m.phone || '';
-  document.getElementById('memberProvince').value = m.province || '';
-  document.getElementById('memberTopic').value = m.personalTopic || '__auto__';
-  document.getElementById('modalErr').textContent = '';
+  const m = members[index];
+  $('modalTitle').textContent = '✏️ ویرایش: ' + m.name;
+  $('fName').value = m.name || '';
+  $('fPhone').value = m.phone || '';
+  $('fProvince').value = m.province || '';
+  $('modalErr').textContent = '';
   renderGroupSelector(m.groups || []);
   updateSaveBtn();
-  document.getElementById('memberModal').classList.add('show');
+  $('modal').classList.add('show');
 }
 
 function closeModal() {
-  document.getElementById('memberModal').classList.remove('show');
+  $('modal').classList.remove('show');
   editingIndex = -1;
 }
 
 async function saveMember() {
-  var name = document.getElementById('memberName').value.trim();
-  var phone = document.getElementById('memberPhone').value.trim();
-  var province = document.getElementById('memberProvince').value.trim();
-  var groups = getSelectedGroups();
+  const name = $('fName').value.trim();
+  const phone = $('fPhone').value.trim();
+  const province = $('fProvince').value.trim();
+  const groups = getSelectedGroups();
 
-  if (name.length < 2) return document.getElementById('modalErr').textContent = '❌ نام باید حداقل ۲ حرف باشد';
-  if (!/^09\d{9}$/.test(phone)) return document.getElementById('modalErr').textContent = '❌ شماره باید ۱۱ رقم و با ۰۹ شروع شود';
-  if (!groups.length) return document.getElementById('modalErr').textContent = '❌ حداقل یک گروه انتخاب کن';
+  if (name.length < 2) return $('modalErr').textContent = '❌ نام کوتاه است';
+  if (!/^09\d{9}$/.test(phone)) return $('modalErr').textContent = '❌ شماره نامعتبر';
+  if (!groups.length) return $('modalErr').textContent = '❌ حداقل یک گروه';
 
-  var dup = members.findIndex(function(m, i) { return m.phone === phone && i !== editingIndex; });
-  if (dup >= 0) return document.getElementById('modalErr').textContent = '❌ این شماره قبلاً ثبت شده';
+  const dup = members.findIndex((m, i) => m.phone === phone && i !== editingIndex);
+  if (dup >= 0) return $('modalErr').textContent = '❌ شماره تکراری';
 
-  document.getElementById('modalErr').textContent = '';
-  var btn = document.getElementById('modalSaveBtn');
-  btn.disabled = true;
-  btn.textContent = '⏳ ذخیره...';
+  $('modalErr').textContent = '';
+  $('saveBtn').disabled = true;
+  $('saveBtn').textContent = '⏳ ذخیره...';
 
-  var newMember = { phone: phone, name: name, groups: groups };
+  const newMember = { phone, name, groups };
   if (province) newMember.province = province;
 
-  // نگه‌داشتن کد اختصاصی قدیمی اگر وجود داشته باشد
-  if (editingIndex >= 0 && members[editingIndex] && members[editingIndex].personalTopic) {
-    newMember.personalTopic = members[editingIndex].personalTopic;
-  }
-
-  var oldMembers = members.slice();
+  const oldMembers = members.slice();
   if (editingIndex >= 0) members[editingIndex] = newMember;
   else members.push(newMember);
 
@@ -688,248 +339,65 @@ async function saveMember() {
     await saveToGitHub('افزودن/ویرایش عضو: ' + name);
     closeModal();
     showToast('✅ ذخیره شد!');
-    renderMembers();
+    await loadMembers();
   } catch(e) {
     members = oldMembers;
-    document.getElementById('modalErr').textContent = '❌ ' + e.message;
-    alert('❌ خطا در ذخیره: ' + e.message); // نمایش خطای دقیق
-    btn.disabled = false;
-    btn.textContent = '💾 ذخیره';
+    $('modalErr').textContent = '❌ ' + e.message;
+    alert('❌ خطا: ' + e.message);
+    $('saveBtn').disabled = false;
+    $('saveBtn').textContent = '💾 ذخیره';
   }
 }
 
 async function deleteMember(index) {
-  var m = members[index];
-  if (!confirm('حذف «' + m.name + '»؟')) return;
-  if (!getToken()) { showToast('❌ اول توکن رو وارد کن', true); return; }
+  const m = members[index];
+  if (!confirm(`حذف «${m.name}»؟`)) return;
 
-  var oldMembers = members.slice();
+  const oldMembers = members.slice();
   members.splice(index, 1);
 
   try {
     await saveToGitHub('حذف عضو: ' + m.name);
     showToast('🗑 حذف شد');
-    await loadMembers(); // بارگذاری مجدد از گیت‌هاب برای اطمینان
+    await loadMembers();
   } catch(e) {
     members = oldMembers;
     showToast('❌ ' + e.message, true);
     alert('❌ خطا در حذف: ' + e.message);
   }
 }
-async function saveToGitHub(commitMsg) {
-  if (!getToken()) throw new Error('توکن موجود نیست');
 
-  var r = await fetch(API + '/' + ALLOWED_PATH + '?t=' + Date.now(), {
-    headers: { Authorization: 'token ' + getToken() }
-  });
-  if (!r.ok) throw new Error('خطا در خواندن فایل: ' + r.status);
-  var j = await r.json();
-
-  var putR = await fetch(API + '/' + ALLOWED_PATH, {
-    method: 'PUT',
-    headers: { Authorization: 'token ' + getToken(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      message: commitMsg,
-      content: b64encodeStr(JSON.stringify({ allowed: members }, null, 2)),
-      sha: j.sha
-    })
-  });
-
-  if (!putR.ok) {
-    var errText = await putR.text();
-    throw new Error('ذخیره نشد (' + putR.status + '): ' + errText.slice(0, 120));
-  }
-}
-  function saveToken() {
-  var t = document.getElementById('token').value.trim();
-  var msgEl = document.getElementById('tokenMsg');
-  if (!t) { msgEl.innerHTML = '<span style="color:#dc2626">❌ توکن رو وارد کن</span>'; return; }
-  if (t.indexOf('github_pat_') !== 0 && t.indexOf('ghp_') !== 0) {
-    msgEl.innerHTML = '<span style="color:#dc2626">❌ فرمت اشتباه</span>'; return;
+$('saveTokenBtn').addEventListener('click', () => {
+  const t = $('tokenInput').value.trim();
+  const msg = $('tokenMsg');
+  if (!t) { msg.innerHTML = '<span class="err">❌ توکن را وارد کن</span>'; return; }
+  if (!t.startsWith('ghp_') && !t.startsWith('github_pat_')) {
+    msg.innerHTML = '<span class="err">❌ فرمت اشتباه</span>'; return;
   }
   localStorage.setItem(TOKEN_KEY, t);
-  msgEl.innerHTML = '<span style="color:#16a34a">✅ ذخیره شد!</span>';
+  msg.innerHTML = '<span style="color:#16a34a;font-weight:800">✅ ذخیره شد!</span>';
   updateTokenUI();
   loadMembers();
-}
+});
 
-function logout() {
-  if (!confirm('توکن پاک بشه؟')) return;
+$('logoutBtn').addEventListener('click', () => {
   localStorage.removeItem(TOKEN_KEY);
-  document.getElementById('token').value = '';
+  $('tokenInput').value = '';
   updateTokenUI();
-}
-
-function updateTokenUI() {
-  var t = getToken();
-  document.getElementById('tokenSaved').hidden = !t;
-  document.getElementById('tokenForm').hidden = !!t;
-  document.getElementById('toolbar').hidden = !t;
-  document.getElementById('statsBar').hidden = !t;
-  document.getElementById('token').value = t;
-}
-
-function showToast(msg, isError) {
-  var toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = 'toast show' + (isError ? ' err' : '');
-  setTimeout(function() { toast.classList.remove('show'); }, 3500);
-}
-
-function openInviteModal(index) {
-  var m = members[index];
-  if (!m) return;
-
-  var topics = [];
-  (m.groups || []).forEach(function(g) {
-    if (C.groups[g]) {
-      topics.push({ name: C.groups[g].name, emoji: C.groups[g].emoji, topic: C.groups[g].topic });
-    } else if (g.indexOf('__cat__') === 0) {
-      var catId = g.substring(7);
-      var cat = customCategories.find(function(c) { return c.id === catId; });
-      if (cat && cat.topic) topics.push({ name: 'کل ' + cat.name, emoji: cat.emoji || '📁', topic: cat.topic });
-    } else {
-      for (var i = 0; i < customCategories.length; i++) {
-        var sub = (customCategories[i].subcategories || []).find(function(s) { return s.id === g; });
-        if (sub && sub.topic) { topics.push({ name: sub.name, emoji: sub.emoji || '👤', topic: sub.topic }); break; }
-      }
-    }
-  });
-
-var pwaUrl = 'https://rahbarshahed.github.io/my-messages/';
-  var topicsText = topics.map(function(t) { return '   ' + t.emoji + ' ' + t.name + ': ' + t.topic; }).join('\n');
-
-  var inviteText = 'سلام ' + m.name + ' جان 👋\n\n' +
-    'به سامانه پیام‌رسان سما دعوت شدی!\n\n' +
-    '📱 مراحل نصب:\n\n' +
-    '۱. اپ ntfy رو نصب کن:\n' +
-    '   - اندروید: https://play.google.com/store/apps/details?id=io.heckel.ntfy\n' +
-    '   - آیفون: https://apps.apple.com/app/ntfy/id1625396347\n\n' +
-    '۲. توی اپ ntfy، روی + بزن و این کدها رو Subscribe کن:\n' + topicsText + '\n\n' +
-    '۳. این لینک PWA رو توی Chrome باز کن:\n   ' + pwaUrl + '\n\n' +
-    '۴. از منوی Chrome، «Add to Home Screen» بزن\n\n' +
-    '۵. شماره موبایلت رو بزن: ' + (m.phone || '') + '\n\n' +
-    '📲 هر وقت پیام جدید بیاد، اعلان می‌گیری.\n\n---\nسامانه پیام‌رسان سما — نسخه ۶/۱۱ 🕊️';
-
-  window._currentInviteText = inviteText;
-  window._currentInvitePhone = m.phone || '';
-
-  var dlg = document.getElementById('inviteModal');
-  if (!dlg) {
-    var newDlg = document.createElement('dialog');
-    newDlg.id = 'inviteModal';
-    newDlg.style.cssText = 'max-width:600px; padding:28px 26px; border-radius:24px; border:none; box-shadow:0 24px 80px rgba(12,30,62,.4);';
-    newDlg.innerHTML =
-      '<form method="dialog">' +
-      '<h3 id="inviteMemberName" style="margin:0 0 16px; color:#1e3a8a; font-size:20px;">📱 دعوت‌نامه</h3>' +
-      '<div id="inviteTopics" style="background:#f0f7ff; border:2px solid #dbeafe; border-radius:14px; padding:14px; margin-bottom:18px;"></div>' +
-      '<label style="display:block; font-size:14px; font-weight:800; color:#1e3a8a; margin-bottom:8px;">📝 متن آماده:</label>' +
-      '<textarea id="inviteText" readonly style="width:100%; min-height:280px; padding:16px; background:#f0f7ff; border:2.5px solid #dbeafe; color:#0c1e3e; border-radius:14px; font-family:monospace; font-size:13px; line-height:1.8; resize:vertical; direction:rtl; box-sizing:border-box;"></textarea>' +
-      '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:16px;">' +
-        '<button type="button" onclick="copyInvite()" style="background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border:none; padding:14px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;">📋 کپی متن</button>' +
-        '<button type="button" onclick="shareEitaa()" style="background:linear-gradient(135deg,#f97316,#ea580c); color:#fff; border:none; padding:14px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;">🟢 اشتراک در ایتا</button>' +
-        '<button type="button" onclick="shareSMS()" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; border:none; padding:14px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;">💬 پیامک</button>' +
-      '</div>' +
-      '<div style="display:flex; justify-content:flex-end; margin-top:16px;">' +
-        '<button value="cancel" style="background:transparent; color:#64748b; border:2px solid #93c5fd; padding:10px 24px; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer;">بستن</button>' +
-      '</div>' +
-      '</form>';
-    document.body.appendChild(newDlg);
-    dlg = newDlg;
-  }
-
-  document.getElementById('inviteMemberName').textContent = '📱 دعوت‌نامه — ' + m.name;
-  document.getElementById('inviteText').value = inviteText;
-
-  document.getElementById('inviteTopics').innerHTML = topics.map(function(t) {
-    return '<div style="display:flex; align-items:center; gap:8px; padding:10px 12px; background:#fff; border-radius:8px; margin-bottom:6px; border:1px solid transparent; flex-wrap:wrap;">' +
-      '<span style="font-size:18px;">' + t.emoji + '</span>' +
-      '<span style="font-weight:800; font-size:13px; color:#1e3a8a;">' + t.name + '</span>' +
-      '<code style="background:#f0f7ff; padding:4px 10px; border-radius:6px; font-family:monospace; font-size:12px; font-weight:700; color:#0f172a; margin-right:auto;">' + t.topic + '</code>' +
-      '<button type="button" onclick="copyText(\'' + t.topic + '\')" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#fff; border:none; padding:5px 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:800; font-family:inherit;">📋</button>' +
-    '</div>';
-  }).join('');
-
-  dlg.showModal();
-}
-
-function copyInvite() {
-  var text = window._currentInviteText || '';
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(function() { showToast('✅ متن دعوت‌نامه کپی شد!'); })
-      .catch(function() {
-        var ta = document.getElementById('inviteText');
-        ta.select();
-        document.execCommand('copy');
-        showToast('✅ متن کپی شد!');
-      });
-  }
-}
-
-function shareEitaa() {
-  var text = window._currentInviteText || '';
-  var go = function() { window.open('https://eitaa.com/', '_blank'); };
-  navigator.clipboard.writeText(text).then(function() {
-    showToast('✅ متن کپی شد! ایتا رو باز کن و پیست کن');
-    setTimeout(go, 600);
-  }).catch(function() {
-    var ta = document.getElementById('inviteText');
-    ta.select();
-    document.execCommand('copy');
-    showToast('✅ متن کپی شد!');
-    setTimeout(go, 600);
-  });
-}
-
-function shareSMS() {
-  var text = window._currentInviteText || '';
-  var phone = window._currentInvitePhone || '';
-  window.location.href = 'sms:' + phone + '?body=' + encodeURIComponent(text);
-}
-
-document.getElementById('saveTokenBtn').addEventListener('click', saveToken);
-document.getElementById('searchInput').addEventListener('input', renderMembers);
-
-['memberName', 'memberPhone', 'memberProvince'].forEach(function(id) {
-  var el = document.getElementById(id);
-  if (el) el.addEventListener('input', updateSaveBtn);
 });
 
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    closeModal();
-    var inv = document.getElementById('inviteModal');
-    if (inv) inv.close();
-  }
-});
+$('addBtn').addEventListener('click', openAddModal);
+$('cancelBtn').addEventListener('click', closeModal);
+$('saveBtn').addEventListener('click', saveMember);
+$('searchInput').addEventListener('input', renderMembers);
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
-document.getElementById('memberModal').addEventListener('click', function(e) {
-  if (e.target.id === 'memberModal') closeModal();
-});
-
+// شروع
 updateTokenUI();
 loadMembers();
 
-window.openAddModal = openAddModal;
-window.saveMember = saveMember;
 window.editMember = editMember;
 window.deleteMember = deleteMember;
-window.closeModal = closeModal;
-window.loadMembers = loadMembers;
-window.openInviteModal = openInviteModal;
-window.copyInvite = copyInvite;
-window.shareEitaa = shareEitaa;
-window.shareSMS = shareSMS;
-window.saveToken = saveToken;
-window.logout = logout;
-window.copyText = copyText;
-window.toggleGroupCat = toggleGroupCat;
-window.toggleCustomCat = toggleCustomCat;
-window.updateSelectedBox = updateSelectedBox;
-window.filterGroups = filterGroups;
-
-})();
 </script>
-
 </body>
 </html>
