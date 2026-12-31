@@ -135,6 +135,11 @@
 </div>
 
 <script src="config.js"></script>
+  <script>
+if (localStorage.getItem('isAdmin') !== 'true') {
+  location.href = './index.html';
+}
+</script>
 <script>
 (function(){
   'use strict';
