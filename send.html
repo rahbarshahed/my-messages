@@ -9,61 +9,60 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-  :root{
-    --primary:#1e40af; --primary-2:#3b82f6; --primary-deep:#1e3a8a;
-    --text:#0c1e3e; --muted:#64748b; --border:#bfdbfe; --border-strong:#93c5fd;
-    --ok:#16a34a; --err:#dc2626; --card:#fff; --card-soft:#f0f7ff;
-    --purple:#7c3aed;
-  }
+  :root{--primary:#1e40af;--primary-deep:#1e3a8a;--text:#0c1e3e;--muted:#64748b;--border:#bfdbfe;--border-strong:#93c5fd;--ok:#16a34a;--err:#dc2626;--card-soft:#f0f7ff;--purple:#7c3aed}
   *{box-sizing:border-box}
-  body{font-family:Vazirmatn,sans-serif; font-size:17px; background:#f0f7ff; color:var(--text); padding:28px 20px 60px; line-height:1.75; min-height:100vh}
-  .wrap{max-width:860px; margin:0 auto}
-  .header{text-align:center; margin-bottom:24px}
-  .card{background:#fff; border:1px solid var(--border); border-radius:24px; padding:28px 24px; box-shadow:0 12px 40px rgba(30,64,175,.15)}
-  .nav-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:22px}
-  .nav-btn{display:flex; align-items:center; justify-content:center; gap:8px; padding:14px 16px; border-radius:14px; font-family:inherit; font-size:15px; font-weight:800; text-decoration:none; cursor:pointer; border:none}
-  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff}
-  .nav-btn.ghost{background:var(--card-soft); color:var(--primary-deep); border:2px solid var(--border)}
-  .token-card{background:#ecfdf5; border:2px solid #6ee7b7; border-radius:16px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:22px}
+  body{font-family:Vazirmatn,sans-serif;font-size:17px;background:linear-gradient(160deg,#dbeafe,#eff6ff 45%,#fff);color:var(--text);padding:28px 20px 60px;line-height:1.75;min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto}
+  .header{text-align:center;margin-bottom:24px}
+  .header h1{font-size:28px;margin:0 0 6px;font-weight:900;background:linear-gradient(135deg,#1e40af,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .header .subtitle{color:var(--muted);font-size:15px;font-weight:600}
+  .card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(30,64,175,.15)}
+  .nav-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}
+  @media(max-width:640px){.nav-row{grid-template-columns:1fr}}
+  .nav-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;border:none}
+  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff}
+  .nav-btn.ghost{background:var(--card-soft);color:var(--primary-deep);border:2px solid var(--border)}
+  .token-card{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
   .token-card[hidden]{display:none}
-  .token-card .logout-btn{background:transparent; color:#047857; border:2px solid #047857; padding:8px 18px; font-size:14px; font-weight:800; border-radius:10px; cursor:pointer}
+  .token-card .info{font-weight:800;color:#047857;font-size:16px}
+  .token-card .logout-btn{background:transparent;color:#047857;border:2px solid #047857;padding:8px 18px;font-size:14px;font-weight:800;border-radius:10px;cursor:pointer}
   .token-form[hidden]{display:none}
-  .token-input{width:100%; padding:16px 20px; background:var(--card-soft); border:2.5px solid var(--border); color:var(--text); border-radius:14px; font-family:inherit; font-size:17px}
-  .btn-save-token{padding:16px 26px; border-radius:14px; background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border:none; font-family:inherit; font-size:17px; font-weight:800; cursor:pointer}
-  .groups-section{background:var(--card-soft); border:2px solid var(--border); border-radius:18px; padding:20px 22px; margin:24px 0}
-  .quick-buttons{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
-  .quick-btn{padding:10px 16px; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; background:#fff; color:var(--primary-deep); border:2px solid var(--border); cursor:pointer}
-  .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border-color:transparent}
-  .quick-btn.clear{color:var(--err); border-color:#fca5a5}
-  .group-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px}
-  .checkbox-item{display:flex; align-items:center; gap:8px; padding:12px 14px; background:#fff; border:2px solid var(--border); border-radius:12px; cursor:pointer; font-size:15px; font-weight:700; user-select:none}
+  .token-form label{display:block;margin:0 0 10px;font-size:16px;font-weight:800}
+  .token-input{width:100%;padding:16px 20px;background:var(--card-soft);border:2.5px solid var(--border);color:var(--text);border-radius:14px;font-family:inherit;font-size:17px}
+  .btn-save-token{padding:16px 26px;border-radius:14px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+  .groups-section{background:var(--card-soft);border:2px solid var(--border);border-radius:18px;padding:20px 22px;margin:24px 0}
+  .quick-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .quick-btn{padding:10px 16px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:800;background:#fff;color:var(--primary-deep);border:2px solid var(--border);cursor:pointer}
+  .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-color:transparent}
+  .quick-btn.clear{color:var(--err);border-color:#fca5a5}
+  .group-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .checkbox-item{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-size:15px;font-weight:700;user-select:none}
   .checkbox-item input{display:none}
-  .checkbox-item .check{width:24px; height:24px; border:2px solid var(--border-strong); border-radius:6px; display:flex; align-items:center; justify-content:center; background:#fff; flex-shrink:0}
-  .checkbox-item .check::after{content:'✓'; color:#fff; font-weight:900; font-size:14px; opacity:0}
-  .checkbox-item input:checked + .check{background:linear-gradient(135deg,#1e40af,#3b82f6); border-color:transparent}
+  .checkbox-item .check{width:24px;height:24px;border:2px solid var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+  .checkbox-item .check::after{content:'✓';color:#fff;font-weight:900;font-size:14px;opacity:0}
+  .checkbox-item input:checked + .check{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
   .checkbox-item input:checked + .check::after{opacity:1}
-  .checkbox-item:has(input:checked){background:linear-gradient(135deg,#dbeafe,#bfdbfe); border-color:var(--primary)}
-  .checkbox-item.custom:has(input:checked){background:linear-gradient(135deg,#e9d5ff,#d8b4fe); border-color:var(--purple)}
-  .selection-summary{background:linear-gradient(135deg,#dbeafe,#bfdbfe); border:2px solid var(--primary); border-radius:12px; padding:12px 18px; margin-top:14px; font-size:15px; font-weight:800; color:var(--primary-deep); text-align:center}
-  .selection-summary.empty{background:#fef2f2; border-color:#fca5a5; color:#b91c1c}
+  .checkbox-item:has(input:checked){background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-color:var(--primary)}
+  .checkbox-item.custom:has(input:checked){background:linear-gradient(135deg,#e9d5ff,#d8b4fe);border-color:var(--purple)}
+  .selection-summary{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border:2px solid var(--primary);border-radius:12px;padding:12px 18px;margin-top:14px;font-size:15px;font-weight:800;color:var(--primary-deep);text-align:center}
+  .selection-summary.empty{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
   .field{margin-bottom:24px}
-  .field-label{display:block; margin:0 0 12px; font-size:18px; font-weight:800}
-  .field textarea, .field input[type="file"]{width:100%; padding:18px 22px; background:var(--card-soft); border:2.5px solid var(--border); border-radius:16px; font-family:inherit; font-size:18px}
-  .field textarea{min-height:140px; resize:vertical}
-  .preview{max-width:240px; border-radius:16px; margin-top:16px; display:none}
-  .actions{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap}
-  .btn-main{flex:1; min-width:160px; padding:20px 28px; background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border:none; border-radius:16px; cursor:pointer; font-family:inherit; font-size:20px; font-weight:900}
-  .btn-main:disabled{opacity:.5; cursor:not-allowed}
-  .btn-ghost{padding:18px 26px; background:transparent; color:var(--muted); border:2.5px solid var(--border-strong); border-radius:16px; cursor:pointer; font-family:inherit; font-size:16px; font-weight:800}
-  .btn-danger{padding:18px 26px; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; border:none; border-radius:16px; cursor:pointer; font-family:inherit; font-size:16px; font-weight:800}
-  #status{margin-top:20px; font-size:17px; font-weight:800; min-height:28px; text-align:center}
+  .field-label{display:block;margin:0 0 12px;font-size:18px;font-weight:800}
+  .field textarea,.field input[type="file"]{width:100%;padding:18px 22px;background:var(--card-soft);border:2.5px solid var(--border);border-radius:16px;font-family:inherit;font-size:18px}
+  .field textarea{min-height:140px;resize:vertical}
+  .preview{max-width:240px;border-radius:16px;margin-top:16px;display:none}
+  .actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  .btn-main{flex:1;min-width:160px;padding:20px 28px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-size:20px;font-weight:900}
+  .btn-main:disabled{opacity:.5;cursor:not-allowed}
+  .btn-ghost{padding:18px 26px;background:transparent;color:var(--muted);border:2.5px solid var(--border-strong);border-radius:16px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:800}
+  #status{margin-top:20px;font-size:17px;font-weight:800;min-height:28px;text-align:center}
   .ok{color:var(--ok)} .err{color:var(--err)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="icon">📤</div>
+    <div class="icon" style="font-size:40px">📤</div>
     <h1>سامانه پیام‌رسان سما</h1>
     <div class="subtitle">پنل ادمین — نسخه جدید</div>
   </div>
@@ -75,19 +74,19 @@
     </div>
 
     <div class="token-card" id="tokenSaved" hidden>
-      <div class="info"><span>✅ توکن ذخیره شده — آماده ارسال</span></div>
+      <div class="info">✅ توکن ذخیره شده — آماده ارسال</div>
       <button class="logout-btn" onclick="logout()">خروج از حساب</button>
     </div>
 
     <div class="token-form" id="tokenForm">
       <label>🔑 توکن گیت‌هاب</label>
       <input type="password" id="token" class="token-input" placeholder="github_pat_...">
-      <button class="btn-save-token" id="saveTokenBtn" style="margin-top:12px">💾 ذخیره توکن</button>
-      <div id="tokenMsg" style="margin-top:14px; font-weight:700"></div>
+      <button class="btn-save-token" id="saveTokenBtn">💾 ذخیره توکن</button>
+      <div id="tokenMsg" style="margin-top:14px;font-weight:700"></div>
     </div>
 
     <div class="groups-section">
-      <h3 style="margin:0 0 16px; color:var(--primary-deep)">📁 انتخاب مخاطبین</h3>
+      <h3 style="margin:0 0 16px;color:var(--primary-deep)">📁 انتخاب مخاطبین</h3>
       <div class="quick-buttons">
         <button class="quick-btn primary" id="btnSelectAll">✓ همه</button>
         <button class="quick-btn clear" id="btnClearAll">✗ پاک کردن همه</button>
@@ -125,11 +124,9 @@ var C = window.CONFIG;
 var API = 'https://api.github.com/repos/' + C.owner + '/' + C.repo + '/contents';
 var MSG_PATH = 'messages.json';
 var TOKEN_KEY = 'gh_token';
-var RAW_ALLOWED = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/allowed.json';
 var RAW_CATS = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/categories.json';
 
 var tokenEl = document.getElementById('token');
-var allowedMembers = [];
 var customCategories = [];
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -161,14 +158,6 @@ var setStatus = function(t, cls) {
   document.getElementById('status').innerHTML = '<span class="' + (cls || '') + '">' + (t || '') + '</span>';
 };
 
-async function loadAllowedMembers() {
-  try {
-    var res = await fetch(RAW_ALLOWED + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    var data = await res.json();
-    allowedMembers = data.allowed || [];
-  } catch(e) { console.warn(e); }
-}
 async function loadCustomCategories() {
   try {
     var res = await fetch(RAW_CATS + '?t=' + Date.now(), { cache: 'no-store' });
@@ -177,10 +166,10 @@ async function loadCustomCategories() {
     customCategories = data.categories || [];
   } catch(e) { console.warn(e); }
 }
+
 async function reload() {
   try {
     setStatus('در حال بارگیری...');
-    await loadAllowedMembers();
     await loadCustomCategories();
     renderGroups();
     setStatus('✅ بارگیری شد', 'ok');
@@ -207,7 +196,7 @@ function renderGroups() {
   html += '</div>';
 
   if (customCategories.length) {
-    html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--purple)"><h4 style="color:var(--purple); font-weight:900; font-size:16px; margin:0 0 12px">🏢 دسته‌های سفارشی</h4></div>';
+    html += '<div style="margin:20px 0 8px;padding-top:16px;border-top:2px dashed var(--purple)"><h4 style="color:var(--purple);font-weight:900;font-size:16px;margin:0 0 12px">🏢 دسته‌های سفارشی</h4></div>';
     customCategories.forEach(function(cat) {
       html += '<div class="group-list" style="margin-bottom:10px">';
       html += '<label class="checkbox-item custom">';
@@ -230,8 +219,7 @@ function renderGroups() {
     cb.addEventListener('change', function() {
       if (cb.classList.contains('custom-cat-check')) {
         var catId = cb.dataset.customCat;
-        var subChecks = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]');
-        subChecks.forEach(function(s) { s.checked = cb.checked; });
+        document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]').forEach(function(s) { s.checked = cb.checked; });
       }
       updateSelectionSummary();
     });
@@ -241,13 +229,8 @@ function renderGroups() {
 
 function getSelectedGroups() {
   return Array.from(document.querySelectorAll('.group-check:checked'))
-    .filter(function(x) { return !x.classList.contains('personal-check') && !x.classList.contains('custom-cat-check') && !x.classList.contains('custom-sub-check'); })
+    .filter(function(x) { return !x.classList.contains('custom-cat-check') && !x.classList.contains('custom-sub-check'); })
     .map(function(x) { return x.value; });
-}
-function getSelectedPersonalMembers() {
-  return Array.from(document.querySelectorAll('.personal-check:checked')).map(function(x) {
-    return { name: x.dataset.personalName, topic: x.dataset.personalTopic };
-  }).filter(function(m) { return m.topic; });
 }
 function getSelectedCustomTopics() {
   return Array.from(document.querySelectorAll('.custom-cat-check:checked, .custom-sub-check:checked')).map(function(x) {
@@ -257,7 +240,7 @@ function getSelectedCustomTopics() {
 function updateSelectionSummary() {
   var selected = getSelectedGroups();
   var custom = getSelectedCustomTopics();
-  var total = selected.length + personal.length + custom.length;
+  var total = selected.length + custom.length;
   var summary = document.getElementById('selectionSummary');
   if (!total) {
     summary.textContent = 'هیچ گروهی انتخاب نشده';
@@ -267,11 +250,8 @@ function updateSelectionSummary() {
     summary.className = 'selection-summary';
   }
 }
-
 function selectAll() {
   document.querySelectorAll('.group-check').forEach(function(x) { x.checked = true; });
-  document.querySelectorAll('.custom-cat-check').forEach(function(x) { x.checked = true; });
-  document.querySelectorAll('.custom-sub-check').forEach(function(x) { x.checked = true; });
   updateSelectionSummary();
 }
 function clearAll() {
@@ -341,9 +321,8 @@ async function send() {
   if (!getToken()) return setStatus('اول توکن رو وارد کن', 'err');
 
   var selected = getSelectedGroups();
-  var personal = getSelectedPersonalMembers();
   var custom = getSelectedCustomTopics();
-  if (!selected.length && !personal.length && !custom.length) {
+  if (!selected.length && !custom.length) {
     return setStatus('حداقل یه مخاطب انتخاب کن', 'err');
   }
 
@@ -368,7 +347,7 @@ async function send() {
       id: crypto.randomUUID(),
       text: text,
       groups: selected,
-      group: selected[0] || '__personal__',
+      group: selected[0] || '__custom__',
       customRecipients: custom,
       time: new Date().toISOString(),
       image: imageUrl || undefined
@@ -378,7 +357,7 @@ async function send() {
 
     document.getElementById('msg').value = '';
     imgFile.value = ''; preview.style.display = 'none';
-    var total = selected.length + personal.length + custom.length;
+    var total = selected.length + custom.length;
     setStatus('✅ پیام ثبت شد برای ' + total + ' مخاطب', 'ok');
   } catch (e) {
     setStatus('❌ ' + e.message, 'err');
@@ -397,8 +376,6 @@ reload();
 
 window.saveToken = saveToken;
 window.logout = logout;
-window.selectAll = selectAll;
-window.clearAll = clearAll;
 
 })();
 </script>
