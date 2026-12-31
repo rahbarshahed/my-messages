@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ارسال پیام به گروه — سما</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  body{font-family:Vazirmatn,sans-serif;background:#f0f7ff;padding:20px;max-width:600px;margin:auto;color:#0c1e3e}
+  h1{color:#1e40af;text-align:center;font-size:22px}
+  label{display:block;margin:14px 0 6px;font-weight:800}
+  select,textarea,input{width:100%;padding:12px;border:2px solid #bfdbfe;border-radius:12px;font-family:inherit;font-size:15px;box-sizing:border-box;background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  button{margin-top:16px;width:100%;padding:14px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  #status{margin-top:14px;text-align:center;font-weight:700;min-height:24px}
+  .group-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .group-list label{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:2px solid #bfdbfe;border-radius:12px;font-weight:700;cursor:pointer;margin:0}
+  .group-list input{width:auto;margin:0}
+</style>
+</head>
+<body>
+<h1>📨 ارسال پیام به گروه</h1>
+
+<label>گروه هدف (یکی یا چندتا):</label>
+<div class="group-list" id="groupList"></div>
+
+<label>متن پیام:</label>
+<textarea id="text" placeholder="متن پیام..."></textarea>
+
+<label>لینک عکس (اختیاری):</label>
+<input id="image" type="url" placeholder="https://...">
+
+<button id="send">ارسال پیام 🚀</button>
+<div id="status"></div>
+
+<script src="config.js"></script>
+<script>
+const C = window.CONFIG;
+const groupList = document.getElementById('groupList');
+const statusEl = document.getElementById('status');
+
+// ساخت چک‌باکس برای هر گروه از C.groups
+Object.entries(C.groups).forEach(([key, g]) => {
+  const label = document.createElement('label');
+  label.innerHTML = `<input type="checkbox" value="${key}"> ${g.emoji} ${g.name}`;
+  groupList.appendChild(label);
+});
+
+document.getElementById('send').onclick = async () => {
+  const chosen = Array.from(document.querySelectorAll('#groupList input:checked')).map(i => i.value);
+  const text = document.getElementById('text').value.trim();
+  const image = document.getElementById('image').value.trim();
+
+  if (!chosen.length) return statusEl.textContent = '❌ حداقل یک گروه انتخاب کن';
+  if (!text && !image) return statusEl.textContent = '❌ متن یا عکس لازمه';
+
+  const btn = document.getElementById('send');
+  btn.disabled = true;
+  statusEl.textContent = '⏳ در حال ارسال...';
+
+  try {
+    for (const key of chosen) {
+      const g = C.groups[key];
+      await fetch(C.ntfyBase + '/' + g.topic, {
+        method: 'POST',
+        body: JSON.stringify({
+          type: 'group-message',
+          groups: [key],
+          text,
+          image: image || undefined,
+          from: 'ادمین',
+          time: new Date().toISOString()
+        })
+      });
+    }
+    statusEl.textContent = '✅ ارسال شد به: ' + chosen.map(k => C.groups[k].name).join('، ');
+    statusEl.style.color = '#16a34a';
+  } catch(e) {
+    statusEl.textContent = '❌ ' + e.message;
+    statusEl.style.color = '#dc2626';
+  } finally {
+    btn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
