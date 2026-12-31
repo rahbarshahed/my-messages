@@ -692,6 +692,7 @@ async function saveMember() {
   } catch(e) {
     members = oldMembers;
     document.getElementById('modalErr').textContent = '❌ ' + e.message;
+    alert('❌ خطا در ذخیره: ' + e.message); // نمایش خطای دقیق
     btn.disabled = false;
     btn.textContent = '💾 ذخیره';
   }
