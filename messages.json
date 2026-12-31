@@ -89,6 +89,17 @@
       "personalRecipients": [],
       "customRecipients": [],
       "time": "2026-12-31T12:24:20.995Z"
+    },
+    {
+      "id": "1d9657e0-1b98-4398-99d4-7e8ed5d5af12",
+      "text": "َُس",
+      "groups": [
+        "nahj"
+      ],
+      "group": "nahj",
+      "personalRecipients": [],
+      "customRecipients": [],
+      "time": "2026-12-31T12:24:56.714Z"
     }
   ],
   "reactions": [],
