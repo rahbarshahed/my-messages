@@ -1,12 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09389226116",
-      "name": "مهدی",
-      "groups": [
-        "kheyrin"
-      ],
-      "province": "قم"
-    }
-  ]
+  "allowed": []
 }
