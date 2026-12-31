@@ -721,7 +721,7 @@ async function saveToGitHub(commitMsg) {
   var r = await fetch(API + '/' + ALLOWED_PATH + '?t=' + Date.now(), {
     headers: { Authorization: 'token ' + getToken() }
   });
-  if (!r.ok) throw new Error('خطا در خواندن فایل');
+  if (!r.ok) throw new Error('خطا در خواندن فایل: ' + r.status);
   var j = await r.json();
 
   var putR = await fetch(API + '/' + ALLOWED_PATH, {
@@ -734,9 +734,11 @@ async function saveToGitHub(commitMsg) {
     })
   });
 
-  if (!putR.ok) throw new Error('ذخیره نشد (' + putR.status + ')');
+  if (!putR.ok) {
+    var errText = await putR.text();
+    throw new Error('ذخیره نشد (' + putR.status + '): ' + errText.slice(0, 120));
+  }
 }
-
 function saveToken() {
   var t = document.getElementById('token').value.trim();
   var msgEl = document.getElementById('tokenMsg');
