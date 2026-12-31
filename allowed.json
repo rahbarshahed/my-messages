@@ -1,12 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09192946413",
-      "name": "خودم اصلی",
-      "groups": [
-        "nahj"
-      ],
-      "province": "ستاد"
-    }
-  ]
+  "allowed": []
 }
