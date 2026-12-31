@@ -10,39 +10,72 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="./style.css">
 <style>
-  .header-actions a {
-    display: inline-flex;
+  .header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .menu-toggle {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    transition: all .2s;
+  }
+  .menu-toggle:hover { background: #fff; }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #fff;
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(30,64,175,.2);
+    padding: 10px;
+    z-index: 1000;
+    min-width: 200px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dropdown-menu.show { display: flex; }
+  .dropdown-menu a, .dropdown-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
     border-radius: 10px;
-    background: rgba(255,255,255,0.7);
-    color: #1e40af;
-    font-size: 18px;
     text-decoration: none;
-    margin: 0 2px;
-    border: 1px solid #bfdbfe;
-    transition: all .2s;
-  }
-  .header-actions a:hover {
-    background: #fff;
-    transform: scale(1.05);
-  }
-  .header-actions button {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.7);
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
-    font-size: 18px;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 15px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    transition: all .2s;
+    text-align: right;
+    font-family: inherit;
+    transition: all .15s;
+    width: 100%;
   }
-  .header-actions button:hover {
-    background: #fff;
-    transform: scale(1.05);
+  .dropdown-menu a:hover, .dropdown-menu button:hover {
+    background: #f0f7ff;
+  }
+  .dropdown-menu .divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 6px 0;
   }
 </style>
 </head>
@@ -50,16 +83,20 @@
 
   <header class="header">
     <h1>سامانه پیام‌رسان سما</h1>
-    <div class="header-actions">
-      <a href="./stats.html" title="آمار">📊</a>
-      <a href="./members.html" title="مدیریت اعضا">👥</a>
-      <a href="./send.html" title="ارسال پیام">📤</a>
-      <button id="settingsBtn" title="تنظیمات">⚙️</button>
-      <button id="refreshBtn" title="بروزرسانی">🔄</button>
-      <button id="logoutAdminBtn" title="خروج از ادمین" hidden>🚪</button>
-      <a id="adminEntry" href="./send.html" title="پنل ادمین" hidden>👑</a>
-    </div>
+    <button class="menu-toggle" id="menuToggle" title="منو">☰</button>
   </header>
+
+  <div class="dropdown-menu" id="dropdownMenu">
+    <a href="./stats.html">📊 صفحه آمار</a>
+    <a href="./members.html">👥 مدیریت اعضا</a>
+    <a href="./send.html">📤 ارسال پیام</a>
+    <div class="divider"></div>
+    <button id="settingsBtn">⚙️ تنظیمات</button>
+    <button id="refreshBtn">🔄 بروزرسانی</button>
+    <div class="divider"></div>
+    <button id="logoutAdminBtn" hidden>🚪 خروج از ادمین</button>
+    <a id="adminEntry" href="./send.html" hidden>👑 پنل ادمین</a>
+  </div>
 
   <div id="offline" hidden>📴 آفلاین</div>
   <div id="status" class="status"></div>
@@ -96,5 +133,19 @@
   <script src="config.js"></script>
   <script src="db.js"></script>
   <script src="app.js"></script>
+  <script>
+    // باز و بسته کردن منو
+    var toggle = document.getElementById('menuToggle');
+    var menu = document.getElementById('dropdownMenu');
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      menu.classList.toggle('show');
+    });
+    document.addEventListener('click', function(e) {
+      if (!menu.contains(e.target) && e.target !== toggle) {
+        menu.classList.remove('show');
+      }
+    });
+  </script>
 </body>
 </html>
