@@ -168,8 +168,17 @@ form.onsubmit = async (e) => {
   setTimeout(() => { location.href = './app.html'; }, 1200);
 };
 
-// بارگذاری اولیه allowed.json
-loadAllowed();
+// ═══════════════════════════════════════════════════════
+// 🚀 شروع: اگر مدیر است و قبلاً وارد شده، مستقیم برود
+// ═══════════════════════════════════════════════════════
+if (localStorage.getItem('registered') === 'true' &&
+    localStorage.getItem('myPhone') === ADMIN_PHONE &&
+    localStorage.getItem('isAdmin') === 'true') {
+  location.href = './app.html';
+} else {
+  // بارگذاری اولیه allowed.json برای کاربران عادی
+  loadAllowed();
+}
 </script>
 </body>
 </html>
