@@ -474,75 +474,46 @@ function renderGroupSelector(selected) {
   selected = selected || [];
   var sel = document.getElementById('groupSelector');
 
-  var cats = {
-    'ویژه':  { emoji: '🕌', items: [], open: false },
-    'استان': { emoji: '🗺', items: [], open: false },
-    'سایر':  { emoji: '👥', items: [], open: true }
-  };
-
-  Object.keys(C.groups).forEach(function(k) {
-    var g = C.groups[k];
-    var cat = g.category || 'سایر';
-    if (cats[cat]) cats[cat].items.push(Object.assign({ key: k }, g));
-  });
-
   var html = '';
 
+  // جستجوی گروه
   html += '<div style="margin-bottom:12px">' +
     '<input type="text" id="groupSearch" placeholder="🔍 جستجوی گروه..." ' +
     'style="width:100%; padding:12px 16px; background:#fff; border:2px solid #bfdbfe; color:#0c1e3e; border-radius:12px; font-family:inherit; font-size:15px; box-sizing:border-box; font-weight:600;" ' +
     'oninput="filterGroups(this.value)">' +
   '</div>';
 
+  // باکس انتخاب‌شده‌ها
   html += '<div id="selectedGroupsBox" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe); border:2px solid #1e40af; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:13px; font-weight:700; color:#1e3a8a; min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">' +
     '<span style="color:#64748b">هنوز گروهی انتخاب نشده</span>' +
   '</div>';
 
-  Object.keys(cats).forEach(function(catName) {
-    var cat = cats[catName];
-    if (!cat.items.length) return;
-    var catId = 'cat-' + catName;
-
-    html += '<div class="group-cat" style="border:1.5px solid #bfdbfe; border-radius:12px; margin-bottom:8px; overflow:hidden; background:#fff;">';
-    html += '<div onclick="toggleGroupCat(\'' + catId + '\')" style="padding:12px 16px; cursor:pointer; background:linear-gradient(135deg,#f0f7ff,#dbeafe); display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; color:#1e3a8a;">' +
-      '<span>' + cat.emoji + ' ' + catName + ' <span style="background:rgba(30,64,175,.15); color:#1e3a8a; padding:2px 10px; border-radius:999px; font-size:11px; margin-right:6px;">' + cat.items.length + '</span></span>' +
-      '<span class="cat-arrow-' + catId + '" style="font-size:12px; transition:transform .3s;">▼</span>' +
-    '</div>';
-    html += '<div id="' + catId + '" style="display:' + (cat.open ? 'block' : 'none') + '; padding:12px; background:#f8fbff;">';
-    html += '<div class="checkboxes-grid">';
-
-    cat.items.forEach(function(g) {
-      var checked = selected.indexOf(g.key) !== -1 ? 'checked' : '';
-      html += '<label class="checkbox-item" data-name="' + esc(g.name) + '" data-key="' + esc(g.key) + '">' +
-        '<input type="checkbox" class="group-check" value="' + g.key + '" ' + checked + ' onchange="updateSelectedBox()">' +
-        '<span class="check"></span>' +
-        '<span class="label">' + g.emoji + ' ' + g.name + '</span>' +
-      '</label>';
-    });
-
-    html += '</div></div></div>';
+  // لیست ۶ دسته جدید (به صورت ساده، بدون تب‌های قدیمی)
+  html += '<div class="checkboxes-grid">';
+  Object.keys(C.groups).forEach(function(key) {
+    if (key === 'admin') return; // ادمین در لیست مخاطبین نباشد
+    var g = C.groups[key];
+    var checked = selected.indexOf(key) !== -1 ? 'checked' : '';
+    html += '<label class="checkbox-item" data-name="' + esc(g.name) + '" data-key="' + esc(key) + '">' +
+      '<input type="checkbox" class="group-check" value="' + key + '" ' + checked + ' onchange="updateSelectedBox()">' +
+      '<span class="check"></span>' +
+      '<span class="label">' + g.emoji + ' ' + g.name + '</span>' +
+    '</label>';
   });
+  html += '</div>';
 
+  // دسته‌های سفارشی (اگر وجود داشته باشن)
   if (customCategories.length) {
+    html += '<div style="margin:16px 0 8px; padding-top:12px; border-top:2px dashed #7c3aed"><h4 style="color:#7c3aed; font-weight:900; font-size:14px; margin:0 0 10px">🏢 دسته‌های سفارشی</h4></div>';
     customCategories.forEach(function(cat) {
-      var catId = 'custom-' + cat.id;
       var catKey = '__cat__' + cat.id;
-
-      html += '<div class="group-cat" style="border:1.5px dashed #7c3aed; border-radius:12px; margin-bottom:8px; overflow:hidden; background:#fff;">';
-      html += '<div onclick="toggleGroupCat(\'' + catId + '\')" style="padding:12px 16px; cursor:pointer; background:linear-gradient(135deg,#faf5ff,#f3e8ff); display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; color:#7c3aed;">' +
-        '<span>' + (cat.emoji || '📁') + ' ' + cat.name + ' <span style="background:rgba(124,58,237,.15); color:#7c3aed; padding:2px 10px; border-radius:999px; font-size:11px; margin-right:6px;">' + ((cat.subcategories || []).length) + '</span></span>' +
-        '<span class="cat-arrow-' + catId + '" style="font-size:12px; transition:transform .3s;">▼</span>' +
-      '</div>';
-      html += '<div id="' + catId + '" style="display:none; padding:12px; background:#faf5ff;">';
-      html += '<div class="checkboxes-grid">';
-
       var catChecked = selected.indexOf(catKey) !== -1 ? 'checked' : '';
+      html += '<div class="checkboxes-grid" style="margin-bottom:8px">';
       html += '<label class="checkbox-item" data-name="کل ' + esc(cat.name) + '" data-key="' + esc(catKey) + '" style="background:rgba(124,58,237,.08)">' +
         '<input type="checkbox" class="group-check" value="' + catKey + '" ' + catChecked + ' onchange="toggleCustomCat(\'' + cat.id + '\', this.checked)">' +
         '<span class="check"></span>' +
         '<span class="label">📢 کل ' + cat.name + '</span>' +
       '</label>';
-
       (cat.subcategories || []).forEach(function(sub) {
         var checked = selected.indexOf(sub.id) !== -1 ? 'checked' : '';
         html += '<label class="checkbox-item" data-name="' + esc(sub.name) + '" data-key="' + esc(sub.id) + '">' +
@@ -551,15 +522,13 @@ function renderGroupSelector(selected) {
           '<span class="label">' + (sub.emoji || '👤') + ' ' + sub.name + '</span>' +
         '</label>';
       });
-
-      html += '</div></div></div>';
+      html += '</div>';
     });
   }
 
   sel.innerHTML = html;
   updateSelectedBox();
 }
-
 function toggleGroupCat(catId) {
   var el = document.getElementById(catId);
   var arrow = document.querySelector('.cat-arrow-' + catId);
