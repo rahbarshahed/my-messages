@@ -9,100 +9,25 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="./style.css">
-<style>
-  .header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .header h1 {
-    margin: 0;
-    font-size: 20px;
-  }
-  .menu-toggle {
-    background: rgba(255,255,255,0.7);
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
-    font-size: 22px;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all .2s;
-  }
-  .menu-toggle:hover { background: #fff; }
-  .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 60px;
-    right: 20px;
-    background: #fff;
-    border: 1px solid #bfdbfe;
-    border-radius: 16px;
-    box-shadow: 0 12px 40px rgba(30,64,175,.2);
-    padding: 10px;
-    z-index: 1000;
-    min-width: 200px;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .dropdown-menu.show { display: flex; }
-  .dropdown-menu a, .dropdown-menu button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #1e3a8a;
-    font-weight: 700;
-    font-size: 15px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-align: right;
-    font-family: inherit;
-    transition: all .15s;
-    width: 100%;
-  }
-  .dropdown-menu a:hover, .dropdown-menu button:hover {
-    background: #f0f7ff;
-  }
-  .dropdown-menu .divider {
-    height: 1px;
-    background: #e2e8f0;
-    margin: 6px 0;
-  }
-</style>
 </head>
 <body>
 
   <header class="header">
     <h1>سامانه پیام‌رسان سما</h1>
-    <button class="menu-toggle" id="menuToggle" title="منو">☰</button>
   </header>
-
-  <div class="dropdown-menu" id="dropdownMenu">
-    <a href="./stats.html">📊 صفحه آمار</a>
-    <a href="./members.html">👥 مدیریت اعضا</a>
-    <a href="./send.html">📤 ارسال پیام</a>
-    <div class="divider"></div>
-    <button id="settingsBtn">⚙️ تنظیمات</button>
-    <button id="refreshBtn">🔄 بروزرسانی</button>
-    <div class="divider"></div>
-    <button id="logoutAdminBtn" hidden>🚪 خروج از ادمین</button>
-    <a id="adminEntry" href="./send.html" hidden>👑 پنل ادمین</a>
-  </div>
 
   <div id="offline" hidden>📴 آفلاین</div>
   <div id="status" class="status"></div>
 
   <div id="tabs" class="tabs"></div>
   <div id="feed" class="feed"></div>
+
+  <!-- منوی مخفی مدیر (فقط در پایین صفحه) -->
+  <div id="adminFooter" style="display:none; text-align:center; padding:20px; gap:10px;">
+    <a href="./stats.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">📊 آمار</a>
+    <a href="./members.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">👥 اعضا</a>
+    <a href="./send.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">📤 ارسال پیام</a>
+  </div>
 
   <dialog id="settingsDlg">
     <form method="dialog">
@@ -134,18 +59,10 @@
   <script src="db.js"></script>
   <script src="app.js"></script>
   <script>
-    // باز و بسته کردن منو
-    var toggle = document.getElementById('menuToggle');
-    var menu = document.getElementById('dropdownMenu');
-    toggle.addEventListener('click', function(e) {
-      e.stopPropagation();
-      menu.classList.toggle('show');
-    });
-    document.addEventListener('click', function(e) {
-      if (!menu.contains(e.target) && e.target !== toggle) {
-        menu.classList.remove('show');
-      }
-    });
+    // نمایش لینک‌های مدیریتی در پایین صفحه برای مدیر
+    if (localStorage.getItem('isAdmin') === 'true') {
+      document.getElementById('adminFooter').style.display = 'block';
+    }
   </script>
 </body>
 </html>
