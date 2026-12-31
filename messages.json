@@ -1,30 +1,5 @@
 {
-  "messages": [
-    {
-      "id": "1893be5b-2768-4ecb-ae20-73f8352b68be",
-      "text": "ی",
-      "groups": [
-        "nahj",
-        "rabetin"
-      ],
-      "group": "nahj",
-      "personalRecipients": [
-        {
-          "name": "مهدی سلیمانی آشتیانی",
-          "phone": "09192946413"
-        },
-        {
-          "name": "مهدی سلیمانی آشتیانی",
-          "phone": "09192946413"
-        },
-        {
-          "name": "تستس",
-          "phone": "09389226116"
-        }
-      ],
-      "time": "2026-12-31T16:08:19.657Z"
-    }
-  ],
+  "messages": [],
   "reactions": [],
   "replies": [],
   "seen": []
