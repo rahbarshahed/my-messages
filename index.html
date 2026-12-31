@@ -65,10 +65,6 @@
       <button type="submit" id="submitBtn" disabled>ورود به سامانه 🚀</button>
       <div class="status" id="status"></div>
     </form>
-    <button type="button" onclick="localStorage.clear(); location.reload();"
-      style="margin-top:12px; width:100%; padding:14px; background:transparent; border:2px solid #93c5fd; border-radius:12px; color:#1e40af; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer;">
-      🔄 ورود با شماره دیگر
-    </button>
   </div>
   <div class="privacy">🔒 شماره شما فقط برای <b>شناسایی در سما</b> استفاده می‌شود.</div>
 </div>
@@ -172,43 +168,8 @@ form.onsubmit = async (e) => {
   setTimeout(() => { location.href = './app.html'; }, 1200);
 };
 
-(async () => {
-  if (localStorage.getItem('registered') === 'true' && localStorage.getItem('myName')) {
-    const savedPhone = localStorage.getItem('myPhone') || '';
-
-    if (savedPhone === ADMIN_PHONE) {
-      localStorage.setItem('isAdmin', 'true');
-      location.href = './app.html';
-      return;
-    }
-
-    const ok = await loadAllowed();
-    if (ok && allowedList) {
-      const user = allowedList.find(u => u.phone === savedPhone);
-      if (user) {
-        if (user.phone === ADMIN_PHONE) {
-          localStorage.setItem('isAdmin', 'true');
-        } else {
-          localStorage.removeItem('isAdmin');
-        }
-        location.href = './app.html';
-        return;
-      } else {
-        localStorage.clear();
-        showStatus('err', '❌ متاسفانه شما عضو گروه نیستید.<br><small style="font-weight:600">با مدیر سامانه تماس بگیرید</small>');
-        return;
-      }
-    }
-  }
-
-  showStatus('loading', 'در حال بارگذاری... <span class="spinner"></span>');
-  const ok = await loadAllowed();
-  if (ok) {
-    statusEl.classList.remove('show');
-  } else {
-    showStatus('err', '❌ خطا در بارگذاری لیست مجاز. اینترنت خود را بررسی کنید.');
-  }
-})();
+// بارگذاری اولیه allowed.json
+loadAllowed();
 </script>
 </body>
 </html>
