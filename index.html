@@ -1,198 +1,21 @@
-<!DOCTYPE html>
-<html dir="rtl" lang="fa">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1e40af">
-<title>سامانه پیام‌رسان سما</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<style>
-  :root{--primary:#1e40af;--primary-deep:#1e3a8a;--text:#0c1e3e;--muted:#64748b;--border:#bfdbfe;--ok:#16a34a;--err:#dc2626;--card-soft:#f0f7ff}
-  *{box-sizing:border-box}
-  body{font-family:Vazirmatn,sans-serif;font-size:17px;background:linear-gradient(160deg,#dbeafe,#eff6ff 45%,#fff);color:var(--text);padding:20px;line-height:1.75;min-height:100vh;margin:0}
-  .wrap{max-width:700px;margin:0 auto}
-  .header{text-align:center;margin-bottom:24px}
-  .header .icon{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;font-size:38px;font-weight:900;box-shadow:0 16px 40px rgba(30,64,175,.35);margin-bottom:14px}
-  .header h1{font-size:26px;margin:0 0 6px;font-weight:900;background:linear-gradient(135deg,#1e40af,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .header .subtitle{color:var(--muted);font-size:15px;font-weight:600}
-  .card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(30,64,175,.15)}
-  .phone-input{width:100%;padding:18px;background:var(--card-soft);border:2.5px solid var(--border);border-radius:16px;font-family:'Courier New',monospace;font-size:22px;font-weight:800;letter-spacing:4px;text-align:center}
-  .phone-input:focus{outline:none;border-color:var(--primary);background:#fff}
-  .btn-main{width:100%;padding:18px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;border-radius:16px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:16px}
-  .btn-main:disabled{opacity:.5;cursor:not-allowed;background:linear-gradient(135deg,#94a3b8,#cbd5e1)}
-  .status{margin-top:16px;padding:14px;border-radius:12px;font-weight:700;text-align:center;display:none}
-  .status.show{display:block}
-  .status.ok{background:#ecfdf5;color:#047857;border:2px solid #a7f3d0}
-  .status.err{background:#fef2f2;color:#b91c1c;border:2px solid #fecaca}
-  .status.loading{background:#eff6ff;color:#1e40af;border:2px solid #bfdbfe}
-  .spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(30,64,175,.25);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:6px}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .hidden{display:none !important}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <!-- صفحه ورود -->
-  <div id="loginPage">
-    <div class="header">
-      <div class="icon">سما</div>
-      <h1>سامانه پیام‌رسان سما</h1>
-      <div class="subtitle">ورود — نسخه ۵/۱۱</div>
-    </div>
-    <div class="card">
-      <div style="text-align:center;margin-bottom:20px">
-        <h2 style="margin:0 0 8px;font-weight:900;color:var(--primary-deep)">👋 خوش آمدی!</h2>
-        <p style="color:var(--muted);font-size:15px;margin:0">برای ورود، شماره موبایل خود را وارد کن</p>
-      </div>
-      <form id="loginForm" novalidate>
-        <label style="display:block;font-size:17px;font-weight:800;margin-bottom:10px">📱 شماره موبایل</label>
-        <input type="tel" id="phone" class="phone-input" placeholder="09123456789" inputmode="numeric" maxlength="11" autofocus>
-        <div id="hintPhone" style="font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-weight:600">۱۱ رقم، با ۰۹ شروع بشه</div>
-        <button type="submit" id="submitBtn" class="btn-main" disabled>ورود به سامانه 🚀</button>
-        <div id="status" class="status"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- صفحه اصلی (بعد از ورود) -->
-  <div id="appPage" class="hidden">
-    <div id="appContent"></div>
-  </div>
-</div>
-
-<script src="config.js"></script>
-<script>
-const C = window.CONFIG;
-const ALLOWED_URL = `https://raw.githubusercontent.com/${C.owner}/${C.repo}/${C.branch}/allowed.json`;
 const ADMIN_PHONE = '09192946413';
 
-const form = document.getElementById('loginForm');
-const phone = document.getElementById('phone');
-const submitBtn = document.getElementById('submitBtn');
-const statusEl = document.getElementById('status');
-const hintPhone = document.getElementById('hintPhone');
-const loginPage = document.getElementById('loginPage');
-const appPage = document.getElementById('appPage');
-const appContent = document.getElementById('appContent');
-
-let allowedList = null;
-
-async function loadAllowed() {
-  try {
-    const res = await fetch(ALLOWED_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    allowedList = data.allowed || [];
-    return true;
-  } catch(e) {
-    console.error('loadAllowed error:', e);
-    return false;
-  }
-}
-
-function validatePhone() {
-  const v = phone.value.replace(/\D/g, '');
-  phone.value = v;
-  if (!v) { hintPhone.textContent = '۱۱ رقم، با ۰۹ شروع بشه'; hintPhone.style.color = '#64748b'; return false; }
-  if (v.length < 11) { hintPhone.textContent = `${v.length} از ۱۱ رقم وارد شده`; hintPhone.style.color = '#64748b'; return false; }
-  if (!/^09\d{9}$/.test(v)) { hintPhone.textContent = 'شماره باید با ۰۹ شروع شده و ۱۱ رقم باشد'; hintPhone.style.color = '#dc2626'; return false; }
-  hintPhone.textContent = '✓ شماره معتبر است'; hintPhone.style.color = '#16a34a';
-  return true;
-}
-
-function updateSubmitBtn() {
-  submitBtn.disabled = !/^09\d{9}$/.test(phone.value);
-}
-
-phone.oninput = () => { validatePhone(); updateSubmitBtn(); };
-
-function showStatus(type, msg) {
-  statusEl.className = 'status show ' + type;
-  statusEl.innerHTML = msg;
-}
-
-function enterApp(user) {
-  loginPage.classList.add('hidden');
-  appPage.classList.remove('hidden');
-  appContent.innerHTML = `
-    <div class="header">
-      <div class="icon">💬</div>
-      <h1>سامانه پیام‌رسان سما</h1>
-      <div class="subtitle">خوش آمدی ${user.name}</div>
-    </div>
-    <div class="card" style="text-align:center">
-      <p style="font-size:18px;font-weight:700">شما وارد سامانه شدید ✅</p>
-      <p style="color:var(--muted)">گروه‌های شما: ${(user.groups || []).join('، ') || '—'}</p>
-      <button class="btn-main" onclick="window.location.href='./send.html'">پنل ادمین</button>
-    </div>
-  `;
-}
-
-form.onsubmit = async (e) => {
-  e.preventDefault();
-  const phoneNum = phone.value.trim();
-  submitBtn.disabled = true;
-  showStatus('loading', 'در حال بررسی شماره... <span class="spinner"></span>');
-
-  // مدیر همیشه مجاز است
-  if (phoneNum === ADMIN_PHONE) {
-    localStorage.setItem('myName', 'مدیر سامانه');
-    localStorage.setItem('myGroups', JSON.stringify(['admin']));
-    localStorage.setItem('myGroup', 'admin');
-    localStorage.setItem('myPhone', ADMIN_PHONE);
-    localStorage.setItem('registered', 'true');
-    localStorage.setItem('isAdmin', 'true');
-    enterApp({ name: 'مدیر سامانه', groups: ['admin'] });
-    return;
-  }
-
-  if (!allowedList) {
-    const ok = await loadAllowed();
-    if (!ok) {
-      submitBtn.disabled = false;
-      showStatus('err', '❌ خطا در ارتباط با سرور. اینترنت خود را بررسی کنید.');
-      return;
-    }
-  }
-
-  const user = allowedList.find(u => u.phone === phoneNum);
-
-  if (!user) {
-    submitBtn.disabled = false;
-    showStatus('err', '❌ متاسفانه شما عضو گروه نیستید.<br><small style="font-weight:600">با مدیر سامانه تماس بگیرید</small>');
-    return;
-  }
-
-  localStorage.setItem('myName', user.name);
-  localStorage.setItem('myGroups', JSON.stringify(user.groups || [user.group || 'friends']));
-  localStorage.setItem('myGroup', (user.groups && user.groups[0]) || user.group || 'friends');
-  localStorage.setItem('myPhone', user.phone);
-  localStorage.setItem('myPersonalTopic', user.personalTopic || '');
-  localStorage.setItem('myProvince', user.province || '');
-  localStorage.setItem('registered', 'true');
-  if (user.phone === ADMIN_PHONE) {
-    localStorage.setItem('isAdmin', 'true');
-  }
-  showStatus('ok', `✅ خوش آمدی ${user.name}!`);
-  setTimeout(() => enterApp(user), 800);
-};
-
-// شروع
 (async () => {
   if (localStorage.getItem('registered') === 'true' && localStorage.getItem('myName')) {
     const savedPhone = localStorage.getItem('myPhone') || '';
+
+    // مدیر همیشه مجاز است
     if (savedPhone === ADMIN_PHONE) {
       localStorage.setItem('isAdmin', 'true');
-      enterApp({ name: 'مدیر سامانه', groups: ['admin'] });
+      location.href = './index.html';
       return;
     }
+
     const ok = await loadAllowed();
     if (ok && allowedList) {
       const user = allowedList.find(u => u.phone === savedPhone);
       if (user) {
-        enterApp(user);
+        location.href = './index.html';
         return;
       } else {
         localStorage.clear();
@@ -210,6 +33,3 @@ form.onsubmit = async (e) => {
     showStatus('err', '❌ خطا در بارگذاری لیست مجاز. اینترنت خود را بررسی کنید.');
   }
 })();
-</script>
-</body>
-</html>
