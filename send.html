@@ -36,12 +36,19 @@
   .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-color:transparent}
   .quick-btn.clear{color:var(--err);border-color:#fca5a5}
   .group-card{background:#fff;border:2px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
-  .group-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;background:linear-gradient(135deg,#f0f7ff,#dbeafe);font-weight:800;font-size:16px;color:var(--primary-deep)}
-  .group-header .left{display:flex;align-items:center;gap:10px}
+  .group-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(135deg,#f0f7ff,#dbeafe);font-weight:800;font-size:16px;color:var(--primary-deep)}
+  .group-header .left{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+  .group-header .group-check-wrapper{display:flex;align-items:center;gap:8px}
+  .group-header .group-check-box{width:24px;height:24px;border:2px solid var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;position:relative;flex-shrink:0}
+  .group-header .group-check-box::after{content:'✓';color:#fff;font-weight:900;font-size:14px;opacity:0}
+  .group-header .group-check-box.checked{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
+  .group-header .group-check-box.checked::after{opacity:1}
+  .group-header .group-check-box.indeterminate{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
+  .group-header .group-check-box.indeterminate::after{content:'−';opacity:1}
   .group-header .badge{background:rgba(30,64,175,.15);color:var(--primary-deep);padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
   .group-header .sel-badge{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;display:none}
   .group-card.open .group-header .sel-badge{display:inline-block}
-  .group-header .arrow{transition:transform .3s}
+  .group-header .arrow{transition:transform .3s;cursor:pointer;padding:0 6px}
   .group-card.open .group-header .arrow{transform:rotate(180deg)}
   .group-body{display:none;padding:14px 18px;border-top:1px dashed var(--border)}
   .group-card.open .group-body{display:block}
@@ -97,7 +104,7 @@
     </div>
 
     <div class="groups-section">
-      <h3 style="margin:0 0 16px;color:var(--primary-deep)">📁 انتخاب مخاطبین (روی هر گروه کلیک کن تا اعضایش باز شود)</h3>
+      <h3 style="margin:0 0 16px;color:var(--primary-deep)">📁 انتخاب مخاطبین</h3>
       <div class="quick-buttons">
         <button class="quick-btn primary" id="btnSelectAll">✓ همه</button>
         <button class="quick-btn clear" id="btnClearAll">✗ پاک کردن همه</button>
@@ -195,7 +202,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 📁 رندر گروه‌ها با اعضای هر گروه
+  // 📁 رندر گروه‌ها با چک‌باکس گروهی و اعضا
   // ═══════════════════════════════════════════════════════
   function renderGroups() {
     var container = document.getElementById('groupsContainer');
@@ -224,12 +231,15 @@
 
       html += '<div class="group-card" data-group="' + key + '">' +
         '<div class="group-header">' +
-          '<div class="left">' +
+          '<div class="left" data-toggle="' + key + '">' +
             '<span>' + g.emoji + ' ' + g.name + '</span>' +
             '<span class="badge">' + membersInGroup.length + ' نفر</span>' +
             '<span class="sel-badge" data-selbadge="' + key + '">0 انتخاب</span>' +
           '</div>' +
-          '<span class="arrow">▼</span>' +
+          '<div class="group-check-wrapper">' +
+            '<div class="group-check-box" data-groupcheck="' + key + '" title="انتخاب/عدم انتخاب همه اعضا"></div>' +
+            '<span class="arrow" data-toggle="' + key + '">▼</span>' +
+          '</div>' +
         '</div>' +
         '<div class="group-body">' +
           '<div class="member-list">' + membersHtml + '</div>' +
@@ -239,10 +249,23 @@
 
     container.innerHTML = html;
 
-    // باز کردن گروه‌ها با کلیک روی هدر
-    container.querySelectorAll('.group-header').forEach(function(h){
-      h.addEventListener('click', function(){
-        h.closest('.group-card').classList.toggle('open');
+    // باز کردن/بستن گروه با کلیک روی هدر
+    container.querySelectorAll('[data-toggle]').forEach(function(el){
+      el.addEventListener('click', function(){
+        el.closest('.group-card').classList.toggle('open');
+      });
+    });
+
+    // کلیک روی چک‌باکس گروهی
+    container.querySelectorAll('[data-groupcheck]').forEach(function(box){
+      box.addEventListener('click', function(e){
+        e.stopPropagation();
+        var key = box.dataset.groupcheck;
+        var card = box.closest('.group-card');
+        var memberChecks = card.querySelectorAll('.member-check');
+        var allChecked = Array.from(memberChecks).every(function(c){ return c.checked; });
+        memberChecks.forEach(function(c){ c.checked = !allChecked; });
+        updateSummary();
       });
     });
 
@@ -251,24 +274,34 @@
       cb.addEventListener('change', updateSummary);
     });
 
-    // تغییر تعداد انتخاب‌شده‌ها در هر گروه
     updateSummary();
   }
 
   function updateSummary() {
-    // برای هر گروه، تعداد انتخاب‌شده‌ها را روی برچسب سبز بنویس
+    // برای هر گروه، وضعیت چک‌باکس گروهی و برچسب سبز را به‌روز کن
     document.querySelectorAll('.group-card').forEach(function(card){
       var key = card.dataset.group;
-      var total = card.querySelectorAll('.member-check').length;
+      var memberChecks = card.querySelectorAll('.member-check');
+      var total = memberChecks.length;
       var checked = card.querySelectorAll('.member-check:checked').length;
       var badge = card.querySelector('[data-selbadge="' + key + '"]');
+      var groupBox = card.querySelector('[data-groupcheck="' + key + '"]');
+
       if (badge) {
         badge.textContent = checked + ' از ' + total + ' انتخاب';
         badge.style.display = checked > 0 ? 'inline-block' : 'none';
       }
+
+      if (groupBox) {
+        groupBox.classList.remove('checked', 'indeterminate');
+        if (total > 0 && checked === total) {
+          groupBox.classList.add('checked');
+        } else if (checked > 0) {
+          groupBox.classList.add('indeterminate');
+        }
+      }
     });
 
-    // تعداد کل انتخاب‌شده‌ها
     var totalChecked = document.querySelectorAll('.member-check:checked').length;
     var summary = document.getElementById('selectionSummary');
     if (!totalChecked) {
@@ -362,7 +395,6 @@
     var file = imgFile.files[0];
     if (!text && !file) { setStatus('متن یا عکس لازم است', 'err'); return; }
 
-    // گروه‌هایی که حداقل یک عضو انتخاب‌شده دارن
     var groupsSet = {};
     var personalRecipients = [];
     checked.forEach(function(cb){
