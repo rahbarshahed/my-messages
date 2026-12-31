@@ -1,5 +1,17 @@
 {
-  "messages": [],
+  "messages": [
+    {
+      "id": "b26fff65-6386-4b14-94c3-98c0af53cf85",
+      "text": "سلام",
+      "groups": [
+        "nahj"
+      ],
+      "group": "nahj",
+      "personalRecipients": [],
+      "customRecipients": [],
+      "time": "2026-12-31T11:47:05.352Z"
+    }
+  ],
   "reactions": [],
   "replies": [],
   "seen": []
