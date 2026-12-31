@@ -110,36 +110,16 @@
   }
   .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border-color:transparent}
   .quick-btn.clear{color:var(--err); border-color:#fca5a5}
-  .category-box{
-    background:#fff; border:1.5px solid var(--border);
-    border-radius:14px; margin-bottom:10px; overflow:hidden;
-  }
-  .category-box.custom{border:2px dashed var(--purple)}
-  .category-header{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:14px 18px; cursor:pointer;
-    background:linear-gradient(135deg,#f0f7ff,#dbeafe);
-  }
-  .category-box.custom .category-header{background:linear-gradient(135deg,#faf5ff,#f3e8ff)}
-  .category-title{display:flex; align-items:center; gap:10px; font-size:16px; font-weight:900; color:var(--primary-deep)}
-  .category-box.custom .category-title{color:var(--purple)}
-  .category-title .count{background:rgba(30,64,175,.15); color:var(--primary-deep); padding:2px 10px; border-radius:999px; font-size:12px; font-weight:800}
-  .category-box.custom .category-title .count{background:rgba(124,58,237,.15); color:var(--purple)}
-  .category-title .selected-count{background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:800; display:none}
-  .category-arrow{font-size:16px; color:var(--primary-deep); transition:transform .3s ease}
-  .category-box.open .category-arrow{transform:rotate(90deg)}
-  .category-body{display:none; padding:14px 18px}
-  .category-box.open .category-body{display:block}
-  .checkboxes-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px}
+  .group-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px}
   .checkbox-item{
-    display:flex; align-items:center; gap:8px; padding:10px 12px;
-    background:var(--card-soft); border:1.5px solid transparent;
-    border-radius:10px; cursor:pointer; font-size:14px; font-weight:600;
+    display:flex; align-items:center; gap:8px; padding:12px 14px;
+    background:#fff; border:2px solid var(--border);
+    border-radius:12px; cursor:pointer; font-size:15px; font-weight:700;
     transition:all .2s ease; user-select:none;
   }
   .checkbox-item input{display:none}
   .checkbox-item .check{
-    width:22px; height:22px; border:2px solid var(--border-strong);
+    width:24px; height:24px; border:2px solid var(--border-strong);
     border-radius:6px; display:flex; align-items:center; justify-content:center;
     background:#fff; flex-shrink:0;
   }
@@ -213,7 +193,7 @@
     .header h1{font-size:24px}
     .card{padding:22px 18px}
     .nav-row{grid-template-columns:1fr}
-    .checkboxes-grid{grid-template-columns:1fr}
+    .group-list{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -223,7 +203,7 @@
   <div class="header">
     <div class="icon">📤</div>
     <h1>سامانه پیام‌رسان سما</h1>
-    <div class="subtitle">پنل ادمین — نسخه ۶/۱۱</div>
+    <div class="subtitle">پنل ادمین — نسخه جدید</div>
   </div>
 
   <div class="card">
@@ -256,12 +236,6 @@
 
       <div class="quick-buttons">
         <button class="quick-btn primary" id="btnSelectAll">✓ همه</button>
-        <button class="quick-btn primary" id="btnSelectOstanSpecial">✓ همه استان‌ها + ویژه</button>
-        <button class="quick-btn" id="btnSelectOstanOnly">✓ فقط استان‌ها</button>
-        <button class="quick-btn" id="btnSelectSpecialOnly">✓ فقط ویژه</button>
-        <button class="quick-btn" id="btnSelectFamilyOnly">✓ فقط خانواده</button>
-        <button class="quick-btn" id="btnSelectPersonalOnly">✓ فقط افراد</button>
-        <button class="quick-btn" id="btnSelectCustomOnly">✓ فقط دسته‌های سفارشی</button>
         <button class="quick-btn clear" id="btnClearAll">✗ پاک کردن همه</button>
       </div>
 
@@ -331,7 +305,6 @@ var customCategories = [];
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
 
-// ───── توکن ─────
 function saveToken() {
   var t = tokenEl.value.trim();
   var msgEl = document.getElementById('tokenMsg');
@@ -360,7 +333,6 @@ var setStatus = function(t, cls) {
   document.getElementById('status').innerHTML = '<span class="' + (cls || '') + '">' + (t || '') + '</span>';
 };
 
-// ───── بارگیری ─────
 async function loadAllowedMembers() {
   try {
     var res = await fetch(RAW_ALLOWED + '?t=' + Date.now(), { cache: 'no-store' });
@@ -382,7 +354,7 @@ async function reload() {
     setStatus('در حال بارگیری مجدد...');
     await loadAllowedMembers();
     await loadCustomCategories();
-    await loadAll();
+    renderGroups();
     setStatus('✅ بارگیری شد', 'ok');
     setTimeout(function() { setStatus(''); }, 2000);
   } catch(e) {
@@ -390,157 +362,78 @@ async function reload() {
   }
 }
 
-async function loadAll() {
-  await loadAllowedMembers();
-  await loadCustomCategories();
-  renderGroups();
-}
-
-// ═══════════════════════════════════════════════════════
-// 👑 مدیریت دسته سفارشی
-// ═══════════════════════════════════════════════════════
-function handleCustomCatClick(catCheckbox) {
-  var catId = catCheckbox.dataset.customCat;
-  var isChecked = catCheckbox.checked;
-  var subChecks = document.querySelectorAll(
-    '.custom-sub-check[data-custom-cat="' + catId + '"]'
-  );
-  subChecks.forEach(function(sub) { sub.checked = isChecked; });
-}
-
-function handleCustomSubClick(subCheckbox) {
-  var catId = subCheckbox.dataset.customCat;
-  var allSubs = document.querySelectorAll(
-    '.custom-sub-check[data-custom-cat="' + catId + '"]'
-  );
-  var allChecked = Array.from(allSubs).every(function(s) { return s.checked; });
-  var catCheckbox = document.querySelector(
-    '.custom-cat-check[data-custom-cat="' + catId + '"]'
-  );
-  if (catCheckbox) catCheckbox.checked = allChecked;
-}
-
-// ═══════════════════════════════════════════════════════
-// 📁 ساخت گروه‌ها
-// ═══════════════════════════════════════════════════════
 function renderGroups() {
   var container = document.getElementById('groupsContainer');
-
-  var categories = {
-    family:  { name: 'خانواده', emoji: '🏡', open: true,  items: [] },
-    special: { name: 'ویژه',    emoji: '🕌', open: false, items: [] },
-    ostan:   { name: 'استان‌ها', emoji: '🗺', open: false, items: [] },
-    other:   { name: 'سایر',    emoji: '👥', open: true,  items: [] },
-    personal:{ name: 'افراد اختصاصی', emoji: '👤', open: false, items: [], isPersonal: true }
-  };
-  var catMap = { 'خانواده': 'family', 'ویژه': 'special', 'استان': 'ostan', 'سایر': 'other' };
-
-  Object.keys(C.groups).forEach(function(key) {
-    var g = C.groups[key];
-    var catName = g.category || 'سایر';
-    var catKey = catMap[catName] || 'other';
-    categories[catKey].items.push(Object.assign({ key: key }, g));
-  });
-
-  allowedMembers.forEach(function(m, idx) {
-    categories.personal.items.push({
-      key: '__personal__' + idx,
-      name: m.name,
-      personalTopic: m.personalTopic,
-      groups: m.groups || []
-    });
-  });
-
   var html = '';
 
-  Object.keys(categories).forEach(function(catKey) {
-    var cat = categories[catKey];
-    if (!cat.items.length) return;
-
-    html += '<div class="category-box ' + (cat.open ? 'open' : '') + '" data-cat="' + catKey + '">';
-    html += '<div class="category-header" data-toggle="' + catKey + '">';
-    html += '<div class="category-title">' + cat.emoji + ' ' + cat.name;
-    html += ' <span class="count">' + cat.items.length + '</span>';
-    html += ' <span class="selected-count" id="sel-' + catKey + '">0</span>';
-    html += '</div><span class="category-arrow">◀</span></div>';
-    html += '<div class="category-body"><div class="checkboxes-grid">';
-
-    cat.items.forEach(function(g) {
-      if (cat.isPersonal) {
-        var groupsText = (g.groups || []).map(function(gk) {
-          var gr = C.groups[gk];
-          return gr ? gr.emoji + ' ' + gr.name : '';
-        }).filter(Boolean).join(' + ');
-        html += '<label class="checkbox-item personal-item">';
-        html += '<input type="checkbox" class="group-check personal-check" data-cat="' + catKey + '" data-personal-topic="' + (g.personalTopic || '') + '" data-personal-name="' + g.name + '" value="' + g.key + '">';
-        html += '<span class="check"></span>';
-        html += '<span class="label">👤 <b>' + g.name + '</b><small style="display:block;color:#7c3aed;font-size:11px;font-weight:700">' + (groupsText || 'بدون گروه') + '</small></span>';
-        html += '</label>';
-      } else {
-        html += '<label class="checkbox-item">';
-        html += '<input type="checkbox" class="group-check" data-cat="' + catKey + '" value="' + g.key + '">';
-        html += '<span class="check"></span>';
-        html += '<span class="label">' + g.emoji + ' ' + g.name + '</span>';
-        html += '</label>';
-      }
-    });
-
-    html += '</div></div></div>';
+  // گروه‌های اصلی از C.groups (۶ دسته + ادمین)
+  html += '<div style="margin-bottom:8px"><h4 style="color:var(--primary-deep); font-weight:900; font-size:16px; margin:0 0 12px">📁 دسته‌های اصلی</h4></div>';
+  html += '<div class="group-list">';
+  Object.keys(C.groups).forEach(function(key) {
+    var g = C.groups[key];
+    if (key === 'admin') return; // ادمین توی لیست مخاطبین نباشه
+    html += '<label class="checkbox-item">';
+    html += '<input type="checkbox" class="group-check" value="' + key + '">';
+    html += '<span class="check"></span>';
+    html += '<span class="label">' + g.emoji + ' ' + g.name + '</span>';
+    html += '</label>';
   });
+  html += '</div>';
 
+  // افراد اختصاصی
+  if (allowedMembers.length) {
+    html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--border)"><h4 style="color:var(--primary-deep); font-weight:900; font-size:16px; margin:0 0 12px">👤 افراد اختصاصی</h4></div>';
+    html += '<div class="group-list">';
+    allowedMembers.forEach(function(m, idx) {
+      html += '<label class="checkbox-item">';
+      html += '<input type="checkbox" class="group-check personal-check" data-personal-topic="' + (m.personalTopic || '') + '" data-personal-name="' + m.name + '" value="__personal__' + idx + '">';
+      html += '<span class="check"></span>';
+      html += '<span class="label">👤 ' + m.name + '</span>';
+      html += '</label>';
+    });
+    html += '</div>';
+  }
+
+  // دسته‌های سفارشی
   if (customCategories.length) {
     html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--purple)"><h4 style="color:var(--purple); font-weight:900; font-size:16px; margin:0 0 12px">🏢 دسته‌های سفارشی</h4></div>';
-
     customCategories.forEach(function(cat) {
-      html += '<div class="category-box custom" data-cat="custom-' + cat.id + '">';
-      html += '<div class="category-header" data-toggle="custom-' + cat.id + '">';
-      html += '<div class="category-title">' + (cat.emoji || '📁') + ' ' + cat.name;
-      html += ' <span class="count">' + ((cat.subcategories || []).length) + '</span>';
-      html += ' <span class="selected-count" id="sel-custom-' + cat.id + '">0</span>';
-      html += '</div><span class="category-arrow">◀</span></div>';
-      html += '<div class="category-body">';
-
-      html += '<label class="checkbox-item custom" style="margin-bottom:10px; background:rgba(124,58,237,.08)">';
-      html += '<input type="checkbox" class="group-check custom-cat-check" data-cat="custom-' + cat.id + '" data-custom-cat="' + cat.id + '" data-custom-topic="' + (cat.topic || '') + '" data-custom-name="📢 کل ' + cat.name + '" value="__cat__' + cat.id + '">';
+      html += '<div class="group-list" style="margin-bottom:10px">';
+      html += '<label class="checkbox-item custom">';
+      html += '<input type="checkbox" class="group-check custom-cat-check" data-custom-cat="' + cat.id + '" data-custom-topic="' + (cat.topic || '') + '" data-custom-name="' + cat.name + '" value="__cat__' + cat.id + '">';
       html += '<span class="check"></span>';
       html += '<span class="label">📢 کل ' + cat.name + '</span></label>';
-
-      html += '<div class="checkboxes-grid">';
       (cat.subcategories || []).forEach(function(sub) {
         html += '<label class="checkbox-item custom">';
-        html += '<input type="checkbox" class="group-check custom-sub-check" data-cat="custom-' + cat.id + '" data-custom-cat="' + cat.id + '" data-custom-topic="' + (sub.topic || '') + '" data-custom-name="' + sub.name + '" value="' + sub.id + '">';
+        html += '<input type="checkbox" class="group-check custom-sub-check" data-custom-cat="' + cat.id + '" data-custom-topic="' + (sub.topic || '') + '" data-custom-name="' + sub.name + '" value="' + sub.id + '">';
         html += '<span class="check"></span>';
-        html += '<span class="label">' + (sub.emoji || '👤') + ' ' + sub.name + '</span>';
-        html += '</label>';
+        html += '<span class="label">' + (sub.emoji || '👤') + ' ' + sub.name + '</span></label>';
       });
-      html += '</div></div></div>';
+      html += '</div>';
     });
   }
 
   container.innerHTML = html;
 
-  container.querySelectorAll('[data-toggle]').forEach(function(el) {
-    el.addEventListener('click', function() {
-      var box = el.closest('.category-box');
-      if (box) box.classList.toggle('open');
-    });
-  });
-
   container.querySelectorAll('.group-check').forEach(function(cb) {
     cb.addEventListener('change', function() {
       if (cb.classList.contains('custom-cat-check')) {
-        handleCustomCatClick(cb);
+        var catId = cb.dataset.customCat;
+        var subChecks = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]');
+        subChecks.forEach(function(s) { s.checked = cb.checked; });
       } else if (cb.classList.contains('custom-sub-check')) {
-        handleCustomSubClick(cb);
+        var catId2 = cb.dataset.customCat;
+        var allSubs = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId2 + '"]');
+        var allChecked = Array.from(allSubs).every(function(s) { return s.checked; });
+        var catCb = document.querySelector('.custom-cat-check[data-custom-cat="' + catId2 + '"]');
+        if (catCb) catCb.checked = allChecked;
       }
       updateSelectionSummary();
     });
   });
+  updateSelectionSummary();
 }
 
-// ═══════════════════════════════════════════════════════
-// انتخاب‌ها
-// ═══════════════════════════════════════════════════════
 function getSelectedGroups() {
   return Array.from(document.querySelectorAll('.group-check:checked'))
     .filter(function(x) {
@@ -550,13 +443,11 @@ function getSelectedGroups() {
     })
     .map(function(x) { return x.value; });
 }
-
 function getSelectedPersonalMembers() {
   return Array.from(document.querySelectorAll('.personal-check:checked')).map(function(x) {
     return { name: x.dataset.personalName, topic: x.dataset.personalTopic };
   }).filter(function(m) { return m.topic; });
 }
-
 function getSelectedCustomTopics() {
   return Array.from(document.querySelectorAll('.custom-cat-check:checked, .custom-sub-check:checked')).map(function(x) {
     return { name: x.dataset.customName || 'سفارشی', topic: x.dataset.customTopic };
@@ -569,7 +460,6 @@ function updateSelectionSummary() {
   var custom = getSelectedCustomTopics();
   var total = selected.length + personal.length + custom.length;
   var summary = document.getElementById('selectionSummary');
-
   if (!total) {
     summary.textContent = 'هیچ گروهی انتخاب نشده';
     summary.className = 'selection-summary empty';
@@ -583,45 +473,10 @@ function updateSelectionSummary() {
   }
 }
 
-// ───── دکمه‌های سریع ─────
 function selectAll() {
   document.querySelectorAll('.group-check').forEach(function(x) { x.checked = true; });
-  updateSelectionSummary();
-}
-function selectOstanAndSpecial() {
-  document.querySelectorAll('.group-check').forEach(function(x) {
-    if (x.classList.contains('personal-check') || x.classList.contains('custom-cat-check') || x.classList.contains('custom-sub-check')) return;
-    x.checked = (x.dataset.cat === 'special' || x.dataset.cat === 'ostan');
-  });
-  updateSelectionSummary();
-}
-function selectOstanOnly() {
-  document.querySelectorAll('.group-check').forEach(function(x) {
-    if (x.classList.contains('personal-check') || x.classList.contains('custom-cat-check') || x.classList.contains('custom-sub-check')) return;
-    x.checked = (x.dataset.cat === 'ostan');
-  });
-  updateSelectionSummary();
-}
-function selectSpecialOnly() {
-  document.querySelectorAll('.group-check').forEach(function(x) {
-    if (x.classList.contains('personal-check') || x.classList.contains('custom-cat-check') || x.classList.contains('custom-sub-check')) return;
-    x.checked = (x.dataset.cat === 'special');
-  });
-  updateSelectionSummary();
-}
-function selectFamilyOnly() {
-  document.querySelectorAll('.group-check').forEach(function(x) {
-    if (x.classList.contains('personal-check') || x.classList.contains('custom-cat-check') || x.classList.contains('custom-sub-check')) return;
-    x.checked = (x.dataset.cat === 'family');
-  });
-  updateSelectionSummary();
-}
-function selectPersonalOnly() {
-  document.querySelectorAll('.group-check').forEach(function(x) { x.checked = x.classList.contains('personal-check'); });
-  updateSelectionSummary();
-}
-function selectCustomOnly() {
-  document.querySelectorAll('.group-check').forEach(function(x) { x.checked = x.classList.contains('custom-cat-check') || x.classList.contains('custom-sub-check'); });
+  document.querySelectorAll('.custom-cat-check').forEach(function(x) { x.checked = true; });
+  document.querySelectorAll('.custom-sub-check').forEach(function(x) { x.checked = true; });
   updateSelectionSummary();
 }
 function clearAll() {
@@ -629,7 +484,6 @@ function clearAll() {
   updateSelectionSummary();
 }
 
-// ───── Base64 + File ─────
 function b64decode(b64) {
   var bin = atob(b64.replace(/\n/g, ''));
   return new TextDecoder().decode(Uint8Array.from(bin, function(c) { return c.charCodeAt(0); }));
@@ -658,7 +512,6 @@ imgFile.onchange = function() {
   preview.style.display = 'block';
 };
 
-// ───── API ─────
 async function getFile(path) {
   var r = await fetch(API + '/' + path + '?t=' + Date.now(), {
     headers: { Authorization: 'token ' + getToken() }
@@ -689,9 +542,6 @@ async function uploadImage(file) {
   return 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/' + path;
 }
 
-// ═══════════════════════════════════════════════════════
-// ارسال
-// ═══════════════════════════════════════════════════════
 async function send() {
   if (!getToken()) return setStatus('اول توکن رو وارد کن', 'err');
 
@@ -740,9 +590,6 @@ async function send() {
     await putFile(MSG_PATH, b64encodeStr(JSON.stringify(db, null, 2)), sha, 'new message');
     bar.style.width = '85%';
 
-    // ═══════════════════════════════════════════════════════════
-    // 📤 ارسال اعلان به ntfy (فقط یک بار)
-    // ═══════════════════════════════════════════════════════════
     setStatus('در حال ارسال اعلان...');
     var ntfyBase = (window.CONFIG && window.CONFIG.ntfyBase) || 'https://ntfy.sh';
     var notifBody = (text || 'پیام جدید') + '\n\nراهنما: جهت پاسخ به مدیر روی پیام بزنید';
@@ -762,7 +609,6 @@ async function send() {
       if (c && c.topic) allTopics.push(c.topic);
     });
     allTopics = Array.from(new Set(allTopics));
-    console.log('📤 ارسال به topic ها:', allTopics);
 
     var notifResults = await Promise.all(allTopics.map(function(topic) {
       return fetch(ntfyBase + '/' + topic, {
@@ -776,15 +622,11 @@ async function send() {
         },
         body: notifBody
       }).then(function(r) {
-        console.log('✅ ' + topic + ' → ' + r.status);
         return { topic: topic, ok: r.ok, status: r.status };
       }).catch(function(e) {
-        console.error('❌ ' + topic + ' → ' + e.message);
         return { topic: topic, ok: false, error: e.message };
       });
     }));
-
-    console.log('📊 نتیجه:', notifResults);
     bar.style.width = '100%';
 
     document.getElementById('msg').value = '';
@@ -800,7 +642,6 @@ async function send() {
   }
 }
 
-// ───── Reset ─────
 function openResetModal() {
   if (!getToken()) { showToast('❌ اول توکن رو وارد کن', true); return; }
   document.getElementById('resetPassword').value = '';
@@ -847,15 +688,8 @@ function showToast(msg, isError) {
   setTimeout(function() { toast.classList.remove('show'); }, 3000);
 }
 
-// ───── اتصال رویدادها ─────
 document.getElementById('saveTokenBtn').addEventListener('click', saveToken);
 document.getElementById('btnSelectAll').addEventListener('click', selectAll);
-document.getElementById('btnSelectOstanSpecial').addEventListener('click', selectOstanAndSpecial);
-document.getElementById('btnSelectOstanOnly').addEventListener('click', selectOstanOnly);
-document.getElementById('btnSelectSpecialOnly').addEventListener('click', selectSpecialOnly);
-document.getElementById('btnSelectFamilyOnly').addEventListener('click', selectFamilyOnly);
-document.getElementById('btnSelectPersonalOnly').addEventListener('click', selectPersonalOnly);
-document.getElementById('btnSelectCustomOnly').addEventListener('click', selectCustomOnly);
 document.getElementById('btnClearAll').addEventListener('click', clearAll);
 document.getElementById('btnSend').addEventListener('click', send);
 document.getElementById('btnReload').addEventListener('click', reload);
@@ -879,11 +713,9 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeResetModal();
 });
 
-// ───── شروع ─────
 tokenEl.value = getToken() || '';
 updateTokenUI();
-loadAll();
-if (getToken()) reload();
+reload();
 
 })();
 </script>
