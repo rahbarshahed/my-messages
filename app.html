@@ -15,13 +15,13 @@
   <header class="header">
     <h1>سامانه پیام‌رسان سما</h1>
     <div class="header-actions">
-      <a href="./stats.html" id="lnkStats" title="آمار" style="text-decoration:none; font-size:20px;">📊</a>
-      <a href="./members.html" id="lnkMembers" title="مدیریت اعضا" style="text-decoration:none; font-size:20px;">👥</a>
-      <a href="./send.html" id="lnkSend" title="ارسال پیام" style="text-decoration:none; font-size:20px;">📤</a>
-      <button id="settingsBtn" title="تنظیمات">⚙️</button>
-      <button id="refreshBtn" title="بروزرسانی">🔄</button>
-      <button id="logoutAdminBtn" title="خروج از ادمین" hidden>🚪</button>
-      <a id="adminEntry" href="./send.html" title="پنل ادمین" hidden>👑</a>
+      <a href="./stats.html" title="آمار" style="font-size:20px; text-decoration:none;">📊</a>
+      <a href="./members.html" title="مدیریت اعضا" style="font-size:20px; text-decoration:none;">👥</a>
+      <a href="./send.html" title="ارسال پیام" style="font-size:20px; text-decoration:none;">📤</a>
+      <button id="settingsBtn">⚙️</button>
+      <button id="refreshBtn">🔄</button>
+      <button id="logoutAdminBtn" hidden>🚪</button>
+      <a id="adminEntry" href="./send.html" hidden>👑</a>
     </div>
   </header>
 
@@ -60,23 +60,5 @@
   <script src="config.js"></script>
   <script src="db.js"></script>
   <script src="app.js"></script>
-  <script>
-    // نمایش دکمه‌های مدیریتی فقط برای مدیر
-    (function() {
-      if (localStorage.getItem('isAdmin') === 'true') {
-        document.getElementById('adminEntry').hidden = false;
-        document.getElementById('logoutAdminBtn').hidden = false;
-        document.getElementById('lnkStats').style.display = 'inline-block';
-        document.getElementById('lnkMembers').style.display = 'inline-block';
-        document.getElementById('lnkSend').style.display = 'inline-block';
-      } else {
-        document.getElementById('adminEntry').hidden = true;
-        document.getElementById('logoutAdminBtn').hidden = true;
-        document.getElementById('lnkStats').style.display = 'none';
-        document.getElementById('lnkMembers').style.display = 'none';
-        document.getElementById('lnkSend').style.display = 'none';
-      }
-    })();
-  </script>
 </body>
 </html>
