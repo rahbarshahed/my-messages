@@ -1,50 +1,5 @@
 {
-  "messages": [
-    {
-      "id": "b26fff65-6386-4b14-94c3-98c0af53cf85",
-      "text": "سلام",
-      "groups": [
-        "nahj"
-      ],
-      "group": "nahj",
-      "personalRecipients": [],
-      "customRecipients": [],
-      "time": "2026-12-31T11:47:05.352Z"
-    },
-    {
-      "id": "87b3c582-25f6-4576-8980-5d6e187d0d69",
-      "text": "سلام مجدد",
-      "groups": [
-        "nahj"
-      ],
-      "group": "nahj",
-      "personalRecipients": [],
-      "customRecipients": [],
-      "time": "2026-12-31T11:50:40.676Z"
-    },
-    {
-      "id": "4e0380fc-cc13-4b91-a2bd-d37e6659fc85",
-      "text": "سلام سوم",
-      "groups": [
-        "nahj"
-      ],
-      "group": "nahj",
-      "personalRecipients": [],
-      "customRecipients": [],
-      "time": "2026-12-31T11:59:49.638Z"
-    },
-    {
-      "id": "31e0e385-79df-4345-a7a3-161f2a07969a",
-      "text": "سلام4",
-      "groups": [
-        "nahj"
-      ],
-      "group": "nahj",
-      "personalRecipients": [],
-      "customRecipients": [],
-      "time": "2026-12-31T12:00:03.846Z"
-    }
-  ],
+  "messages": [],
   "reactions": [],
   "replies": [],
   "seen": []
