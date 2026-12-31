@@ -708,13 +708,13 @@ async function deleteMember(index) {
   try {
     await saveToGitHub('حذف عضو: ' + m.name);
     showToast('🗑 حذف شد');
-    renderMembers();
+    await loadMembers();
   } catch(e) {
     members = oldMembers;
     showToast('❌ ' + e.message, true);
+    alert('❌ خطا در حذف: ' + e.message);
   }
 }
-
 async function saveToGitHub(commitMsg) {
   if (!getToken()) throw new Error('توکن موجود نیست');
 
