@@ -1,304 +1,39 @@
-{
-  "allowed": [
-    {
-      "phone": "09192946413",
-      "name": "مهدی سلیمانی آشتیانی",
-      "groups": [
-        "admin"
-      ],
-      "personalTopic": "chal-v11-mhdy-slymany-ashtyan-hiw9",
-      "province": "قم"
+window.CONFIG = {
+  owner: 'rahbarshahed',
+  repo: 'my-messages',
+  branch: 'main',
+  ntfyBase: 'https://ntfy.sh',
+  interactionsTopic: 'chal-v11-ix-K7mPq2WnR9xL4zB8',
+  adminTopic: 'chal-v11-admin-messages-D7k9N2p5',
+
+  groups: {
+    admin: {
+      name: '👑 ادمین', emoji: '👑', category: 'سایر',
+      topic: 'chal-v11-admin-zgmf-2026'
     },
-    {
-      "phone": "09172545143",
-      "name": "جواد جوادی خواه",
-      "groups": [
-        "rabet_markazi"
-      ],
-      "personalTopic": "chal-v11-jvad-jvady-khvah-stmz",
-      "province": "مرکزی"
+    nahj: {
+      name: 'نهج البلاغه', emoji: '📖', category: 'ویژه',
+      topic: 'chal-v11-nahj-albalagha-XXXXXXXX'
     },
-    {
-      "phone": "09911453955",
-      "name": "خیرین",
-      "groups": [
-        "khayerin"
-      ],
-      "personalTopic": "chal-v11-amyr-aly-84xf",
-      "province": "قم"
+    nasim1: {
+      name: 'مبلغان نسیم رحمت رتبه ۱', emoji: '🌟', category: 'ویژه',
+      topic: 'chal-v11-nasim-rahmat-1-XXXXXXXX'
     },
-    {
-      "phone": "09197459864",
-      "name": "کاظم مرادی",
-      "groups": [
-        "edare_kazem"
-      ],
-      "personalTopic": "chal-v11-kazm-mrady-bam7",
-      "province": "قم"
+    nasim: {
+      name: 'مبلغان نسیم رحمت', emoji: '🌱', category: 'ویژه',
+      topic: 'chal-v11-nasim-rahmat-XXXXXXXX'
     },
-    {
-      "phone": "09118493298",
-      "name": "حاج حسین عرفانی شیرآباد",
-      "groups": [
-        "edare_hessein"
-      ],
-      "personalTopic": "chal-v11-hsyn-arfany-shyrabad-q6dn"
+    rabetin: {
+      name: 'رابطین', emoji: '🤝', category: 'سایر',
+      topic: 'chal-v11-rabetin-XXXXXXXX'
     },
-    {
-      "phone": "09127510697",
-      "name": "علی کلاته",
-      "groups": [
-        "edare_ali"
-      ],
-      "personalTopic": "chal-v11-aly-klath-xin5"
+    kheyrin: {
+      name: 'خیرین', emoji: '💚', category: 'سایر',
+      topic: 'chal-v11-kheyrin-XXXXXXXX'
     },
-    {
-      "phone": "09124742125",
-      "name": "سید عباس موسوی",
-      "groups": [
-        "edare_abbas"
-      ],
-      "personalTopic": "chal-v11-syd-abas-mvsvy-ho84"
-    },
-    {
-      "phone": "09124531682",
-      "name": "جواد اسماعیلی",
-      "groups": [
-        "edare_javad"
-      ],
-      "personalTopic": "chal-v11-jvad-asmaayly-cugm"
-    },
-    {
-      "phone": "09127513721",
-      "name": "مهدی مختارپور",
-      "groups": [
-        "edare_mahdi_m"
-      ],
-      "personalTopic": "chal-v11-mhdy-mkhtarpvr-vli2"
-    },
-    {
-      "phone": "09112223344",
-      "name": "جواد تستی",
-      "groups": [
-        "friends"
-      ],
-      "personalTopic": "chal-v11-jvad-tsty-2k3g"
-    },
-    {
-      "phone": "09354647979",
-      "name": "به نژآد",
-      "groups": [
-        "rabet_alborz"
-      ],
-      "province": "البرز"
-    },
-    {
-      "phone": "09108041161",
-      "name": "محمدی",
-      "groups": [
-        "rabet_ilam"
-      ],
-      "province": "ایلام"
-    },
-    {
-      "phone": "09149628302",
-      "name": "رشیدی",
-      "groups": [
-        "rabet_az_sharghi"
-      ],
-      "province": "آذربایجان شرقی"
-    },
-    {
-      "phone": "09359535081",
-      "name": "سجاد یکانی",
-      "groups": [
-        "rabet_az_gharbi"
-      ],
-      "province": "آذربایجان غربی"
-    },
-    {
-      "phone": "09176423262",
-      "name": "علی دانشیان آزاد",
-      "groups": [
-        "rabet_bushehr"
-      ],
-      "province": "بوشهر"
-    },
-    {
-      "phone": "09109271672",
-      "name": "پرورش",
-      "groups": [
-        "rabet_tehran"
-      ],
-      "province": "تهران"
-    },
-    {
-      "phone": "09057491744",
-      "name": "پیر مرادی",
-      "groups": [
-        "rabet_khozestan"
-      ],
-      "province": "خوزستان"
-    },
-    {
-      "phone": "09153426759",
-      "name": "صادق امینی",
-      "groups": [
-        "rabet_sistan"
-      ],
-      "province": "سیستان و بلوچستان"
-    },
-    {
-      "phone": "09179911981",
-      "name": "محمد جواد امیریان",
-      "groups": [
-        "rabet_fars"
-      ],
-      "province": "فارس"
-    },
-    {
-      "phone": "09127847696",
-      "name": "امامعلی جعفری",
-      "groups": [
-        "rabet_qazvin"
-      ],
-      "province": "قزوین"
-    },
-    {
-      "phone": "09139965338",
-      "name": "فرهاد عبداللهی",
-      "groups": [
-        "rabet_qom"
-      ],
-      "province": "قم"
-    },
-    {
-      "phone": "09189839152",
-      "name": "خنجری",
-      "groups": [
-        "rabet_kordestan"
-      ],
-      "province": "کردستان"
-    },
-    {
-      "phone": "09132962840",
-      "name": "مسعود کمالی",
-      "groups": [
-        "rabet_kerman"
-      ],
-      "province": "کرمان"
-    },
-    {
-      "phone": "09192903517",
-      "name": "نصرتی",
-      "groups": [
-        "rabet_kermanshah"
-      ],
-      "province": "کرمانشاه"
-    },
-    {
-      "phone": "09117004259",
-      "name": "سید علی عمادی",
-      "groups": [
-        "rabet_golestan"
-      ],
-      "province": "گلستان"
-    },
-    {
-      "phone": "09379508765",
-      "name": "زبیدی",
-      "groups": [
-        "rabet_gilan"
-      ],
-      "province": "گیلان"
-    },
-    {
-      "phone": "09166604987",
-      "name": "علی میرزایی",
-      "groups": [
-        "rabet_lorestan"
-      ],
-      "province": "لرستان"
-    },
-    {
-      "phone": "09053166468",
-      "name": "مهدی علی نژاد",
-      "groups": [
-        "rabet_mazandaran"
-      ],
-      "province": "مازندران"
-    },
-    {
-      "phone": "09171984900",
-      "name": "علی اسپید",
-      "groups": [
-        "rabet_hormozgan"
-      ],
-      "province": "هرمزگان"
-    },
-    {
-      "phone": "09356591288",
-      "name": "محمد پور",
-      "groups": [
-        "rabet_hamedan"
-      ],
-      "province": "همدان"
-    },
-    {
-      "phone": "09132513669",
-      "name": "عماد رضایی",
-      "groups": [
-        "rabet_yazd"
-      ],
-      "province": "یزد"
-    },
-    {
-      "phone": "09221817683",
-      "name": "رضا نژاد",
-      "groups": [
-        "rabet_babel"
-      ],
-      "province": "بابل"
-    },
-    {
-      "phone": "09194519674",
-      "name": "جعفر صادق حیدری",
-      "groups": [
-        "rabet_bonab"
-      ],
-      "province": "بناب"
-    },
-    {
-      "phone": "09128535450",
-      "name": "حمید ملاحسنی",
-      "groups": [
-        "rabet_kashan"
-      ],
-      "province": "کاشان"
-    },
-    {
-      "phone": "09191975264",
-      "name": "ریحانی",
-      "groups": [
-        "rabet_kahnoj"
-      ],
-      "province": "کهنوج"
-    },
-    {
-      "phone": "09113179638",
-      "name": "شاهرخی",
-      "groups": [
-        "rabet_mazandaran"
-      ],
-      "province": "مازندران"
-    },
-    {
-      "phone": "09103313804",
-      "name": "یزد",
-      "groups": [
-        "rabet_yazd"
-      ],
-      "province": "یزد"
+    ekhtesasi: {
+      name: 'اختصاصی', emoji: '🔑', category: 'سایر',
+      topic: 'chal-v11-ekhtesasi-XXXXXXXX'
     }
-  ]
-}
+  }
+};
