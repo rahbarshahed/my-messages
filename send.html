@@ -5,12 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سامانه پیام‌رسان سما — پنل ادمین</title>
 <link rel="manifest" href="admin-manifest.json">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="پنل ادمین سما">
 <meta name="theme-color" content="#1e40af">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
   :root{
@@ -20,194 +16,58 @@
     --purple:#7c3aed;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%}
-  body{
-    font-family:Vazirmatn,system-ui,sans-serif; font-size:17px;
-    background:radial-gradient(1200px 600px at 100% -10%, #93c5fd 0%, transparent 55%),
-      radial-gradient(900px 500px at -10% 110%, #bfdbfe 0%, transparent 55%),
-      linear-gradient(160deg,#dbeafe 0%, #eff6ff 45%, #fff 100%);
-    background-attachment:fixed; color:var(--text);
-    padding:28px 20px 60px; line-height:1.75; min-height:100vh;
-  }
+  body{font-family:Vazirmatn,sans-serif; font-size:17px; background:#f0f7ff; color:var(--text); padding:28px 20px 60px; line-height:1.75; min-height:100vh}
   .wrap{max-width:860px; margin:0 auto}
   .header{text-align:center; margin-bottom:24px}
-  .header .icon{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:80px; height:80px; border-radius:24px;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    color:#fff; font-size:38px;
-    box-shadow:0 16px 40px rgba(30,64,175,.35); margin-bottom:14px;
-  }
-  .header h1{
-    font-size:28px; margin:0 0 6px; font-weight:900;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .header .subtitle{color:var(--muted); font-size:15px; font-weight:600}
-  .card{
-    background:var(--card); border:1px solid var(--border);
-    border-radius:24px; padding:28px 24px;
-    box-shadow:0 12px 40px rgba(30,64,175,.15), 0 4px 14px rgba(12,30,62,.06);
-    position:relative; overflow:hidden;
-  }
-  .card::before{
-    content:''; position:absolute; top:0; right:0; left:0; height:5px;
-    background:linear-gradient(90deg,#1e40af,#3b82f6,#60a5fa);
-  }
+  .card{background:#fff; border:1px solid var(--border); border-radius:24px; padding:28px 24px; box-shadow:0 12px 40px rgba(30,64,175,.15)}
   .nav-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:22px}
-  @media(max-width:640px){.nav-row{grid-template-columns:1fr}}
-  .nav-btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    padding:14px 16px; border-radius:14px;
-    font-family:inherit; font-size:15px; font-weight:800;
-    text-decoration:none; cursor:pointer; border:none;
-    transition:all .25s ease; text-align:center;
-  }
-  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; box-shadow:0 6px 18px rgba(30,64,175,.35)}
+  .nav-btn{display:flex; align-items:center; justify-content:center; gap:8px; padding:14px 16px; border-radius:14px; font-family:inherit; font-size:15px; font-weight:800; text-decoration:none; cursor:pointer; border:none}
+  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff}
   .nav-btn.ghost{background:var(--card-soft); color:var(--primary-deep); border:2px solid var(--border)}
-  .token-card{
-    background:linear-gradient(135deg,#ecfdf5,#d1fae5);
-    border:2px solid #6ee7b7; border-radius:16px; padding:16px 20px;
-    display:flex; justify-content:space-between; align-items:center;
-    gap:14px; flex-wrap:wrap; margin-bottom:22px;
-  }
+  .token-card{background:#ecfdf5; border:2px solid #6ee7b7; border-radius:16px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:22px}
   .token-card[hidden]{display:none}
-  .token-card .info{display:flex; align-items:center; gap:10px; font-weight:800; color:#047857; font-size:16px}
-  .token-card .logout-btn{
-    background:transparent; color:#047857; border:2px solid #047857;
-    padding:8px 18px; font-size:14px; font-weight:800; border-radius:10px;
-    font-family:inherit; cursor:pointer;
-  }
+  .token-card .logout-btn{background:transparent; color:#047857; border:2px solid #047857; padding:8px 18px; font-size:14px; font-weight:800; border-radius:10px; cursor:pointer}
   .token-form[hidden]{display:none}
-  .token-form label{display:block; margin:0 0 10px; font-size:16px; font-weight:800}
-  .token-input{
-    width:100%; padding:16px 20px; background:var(--card-soft);
-    border:2.5px solid var(--border); color:var(--text); border-radius:14px;
-    font-family:inherit; font-size:17px;
-  }
-  .btn-save-token{
-    padding:16px 26px; border-radius:14px;
-    background:linear-gradient(135deg,#1e40af,#3b82f6);
-    color:#fff; border:none; font-family:inherit;
-    font-size:17px; font-weight:800; cursor:pointer;
-    box-shadow:0 6px 18px rgba(30,64,175,.35); white-space:nowrap;
-  }
-  .groups-section{
-    background:var(--card-soft); border:2px solid var(--border);
-    border-radius:18px; padding:20px 22px; margin:24px 0;
-  }
-  .groups-header{
-    display:flex; justify-content:space-between; align-items:center;
-    flex-wrap:wrap; gap:12px; padding-bottom:14px;
-    border-bottom:2px dashed var(--border); margin-bottom:16px;
-  }
-  .groups-header h3{margin:0; font-size:19px; font-weight:900; color:var(--primary-deep)}
+  .token-input{width:100%; padding:16px 20px; background:var(--card-soft); border:2.5px solid var(--border); color:var(--text); border-radius:14px; font-family:inherit; font-size:17px}
+  .btn-save-token{padding:16px 26px; border-radius:14px; background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border:none; font-family:inherit; font-size:17px; font-weight:800; cursor:pointer}
+  .groups-section{background:var(--card-soft); border:2px solid var(--border); border-radius:18px; padding:20px 22px; margin:24px 0}
   .quick-buttons{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
-  .quick-btn{
-    padding:10px 16px; border-radius:12px; font-family:inherit;
-    font-size:14px; font-weight:800; background:#fff; color:var(--primary-deep);
-    border:2px solid var(--border); cursor:pointer; transition:all .2s;
-  }
+  .quick-btn{padding:10px 16px; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; background:#fff; color:var(--primary-deep); border:2px solid var(--border); cursor:pointer}
   .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border-color:transparent}
   .quick-btn.clear{color:var(--err); border-color:#fca5a5}
   .group-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px}
-  .checkbox-item{
-    display:flex; align-items:center; gap:8px; padding:12px 14px;
-    background:#fff; border:2px solid var(--border);
-    border-radius:12px; cursor:pointer; font-size:15px; font-weight:700;
-    transition:all .2s ease; user-select:none;
-  }
+  .checkbox-item{display:flex; align-items:center; gap:8px; padding:12px 14px; background:#fff; border:2px solid var(--border); border-radius:12px; cursor:pointer; font-size:15px; font-weight:700; user-select:none}
   .checkbox-item input{display:none}
-  .checkbox-item .check{
-    width:24px; height:24px; border:2px solid var(--border-strong);
-    border-radius:6px; display:flex; align-items:center; justify-content:center;
-    background:#fff; flex-shrink:0;
-  }
+  .checkbox-item .check{width:24px; height:24px; border:2px solid var(--border-strong); border-radius:6px; display:flex; align-items:center; justify-content:center; background:#fff; flex-shrink:0}
   .checkbox-item .check::after{content:'✓'; color:#fff; font-weight:900; font-size:14px; opacity:0}
   .checkbox-item input:checked + .check{background:linear-gradient(135deg,#1e40af,#3b82f6); border-color:transparent}
   .checkbox-item input:checked + .check::after{opacity:1}
   .checkbox-item:has(input:checked){background:linear-gradient(135deg,#dbeafe,#bfdbfe); border-color:var(--primary)}
   .checkbox-item.custom:has(input:checked){background:linear-gradient(135deg,#e9d5ff,#d8b4fe); border-color:var(--purple)}
-  .checkbox-item.custom input:checked + .check{background:linear-gradient(135deg,#7c3aed,#8b5cf6)}
-  .selection-summary{
-    background:linear-gradient(135deg,#dbeafe,#bfdbfe);
-    border:2px solid var(--primary); border-radius:12px;
-    padding:12px 18px; margin-top:14px;
-    font-size:15px; font-weight:800; color:var(--primary-deep); text-align:center;
-  }
-  .selection-summary.empty{background:linear-gradient(135deg,#fef2f2,#fee2e2); border-color:#fca5a5; color:#b91c1c}
+  .selection-summary{background:linear-gradient(135deg,#dbeafe,#bfdbfe); border:2px solid var(--primary); border-radius:12px; padding:12px 18px; margin-top:14px; font-size:15px; font-weight:800; color:var(--primary-deep); text-align:center}
+  .selection-summary.empty{background:#fef2f2; border-color:#fca5a5; color:#b91c1c}
   .field{margin-bottom:24px}
-  .field-label{display:block; margin:0 0 12px; font-size:18px; font-weight:800; color:var(--text)}
-  .field textarea, .field input[type="file"]{
-    width:100%; padding:18px 22px; background:var(--card-soft);
-    border:2.5px solid var(--border); color:var(--text); border-radius:16px;
-    font-family:inherit; font-size:18px;
-  }
-  .field textarea{min-height:140px; line-height:1.8; resize:vertical}
+  .field-label{display:block; margin:0 0 12px; font-size:18px; font-weight:800}
+  .field textarea, .field input[type="file"]{width:100%; padding:18px 22px; background:var(--card-soft); border:2.5px solid var(--border); border-radius:16px; font-family:inherit; font-size:18px}
+  .field textarea{min-height:140px; resize:vertical}
   .preview{max-width:240px; border-radius:16px; margin-top:16px; display:none}
   .actions{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap}
-  .btn-main{
-    flex:1; min-width:160px; padding:20px 28px;
-    background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff;
-    border:none; border-radius:16px; cursor:pointer;
-    font-family:inherit; font-size:20px; font-weight:900;
-    box-shadow:0 10px 26px rgba(30,64,175,.4);
-  }
+  .btn-main{flex:1; min-width:160px; padding:20px 28px; background:linear-gradient(135deg,#1e40af,#3b82f6); color:#fff; border:none; border-radius:16px; cursor:pointer; font-family:inherit; font-size:20px; font-weight:900}
   .btn-main:disabled{opacity:.5; cursor:not-allowed}
-  .btn-ghost{
-    padding:18px 26px; background:transparent; color:var(--muted);
-    border:2.5px solid var(--border-strong); border-radius:16px;
-    cursor:pointer; font-family:inherit; font-size:16px; font-weight:800;
-  }
-  .btn-danger{
-    padding:18px 26px; background:linear-gradient(135deg,#ef4444,#dc2626);
-    color:#fff; border:none; border-radius:16px;
-    cursor:pointer; font-family:inherit; font-size:16px; font-weight:800;
-  }
-  .progress{height:8px; background:#dbeafe; border-radius:6px; overflow:hidden; margin-top:20px; display:none}
-  .progress > div{height:100%; background:linear-gradient(90deg,#1e40af,#3b82f6,#1e40af); background-size:200% 100%; width:0; transition:width .3s ease}
+  .btn-ghost{padding:18px 26px; background:transparent; color:var(--muted); border:2.5px solid var(--border-strong); border-radius:16px; cursor:pointer; font-family:inherit; font-size:16px; font-weight:800}
+  .btn-danger{padding:18px 26px; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; border:none; border-radius:16px; cursor:pointer; font-family:inherit; font-size:16px; font-weight:800}
   #status{margin-top:20px; font-size:17px; font-weight:800; min-height:28px; text-align:center}
   .ok{color:var(--ok)} .err{color:var(--err)}
-  .modal-backdrop{
-    display:none; position:fixed; inset:0; z-index:100;
-    background:rgba(12,30,62,.6); backdrop-filter:blur(6px);
-    justify-content:center; align-items:center; padding:20px;
-  }
-  .modal-backdrop.show{display:flex}
-  .modal{background:#fff; border-radius:24px; padding:28px 26px; max-width:440px; width:100%}
-  .modal h3{font-size:22px; margin:0 0 10px; color:#b91c1c; font-weight:900}
-  .modal .warning-text{color:#64748b; font-size:15px; margin-bottom:20px; line-height:1.7; font-weight:600}
-  .modal label{display:block; margin:14px 0 8px; font-size:15px; font-weight:800}
-  .modal input{width:100%; padding:16px 20px; background:#f0f7ff; border:2.5px solid #bfdbfe; color:#0c1e3e; border-radius:14px; font-family:inherit; font-size:18px; font-weight:700; text-align:center; letter-spacing:8px}
-  .modal .error-msg{color:#dc2626; font-size:14px; font-weight:700; margin-top:10px; text-align:center; min-height:20px}
-  .modal .actions{display:flex; gap:10px; margin-top:22px; justify-content:flex-end}
-  .modal .actions button{padding:13px 24px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; border:none}
-  .modal .cancel{background:transparent; color:#64748b; border:2px solid #93c5fd}
-  .modal .confirm{background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff}
-  .modal .confirm:disabled{opacity:.4; cursor:not-allowed}
-  .toast{position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120%); background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; padding:16px 28px; border-radius:16px; font-size:16px; font-weight:800; z-index:200; transition:transform .3s ease}
-  .toast.show{transform:translateX(-50%) translateY(0)}
-  .toast.err{background:linear-gradient(135deg,#ef4444,#dc2626)}
-  @media(max-width:480px){
-    body{padding:20px 14px 40px; font-size:16px}
-    .header h1{font-size:24px}
-    .card{padding:22px 18px}
-    .nav-row{grid-template-columns:1fr}
-    .group-list{grid-template-columns:1fr}
-  }
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <div class="header">
     <div class="icon">📤</div>
     <h1>سامانه پیام‌رسان سما</h1>
     <div class="subtitle">پنل ادمین — نسخه جدید</div>
   </div>
-
   <div class="card">
-
     <div class="nav-row">
       <a href="./index.html" class="nav-btn primary">🌐 نمایش پیام‌ها</a>
       <a href="./stats.html" class="nav-btn ghost">📊 صفحه آمار</a>
@@ -222,25 +82,17 @@
     <div class="token-form" id="tokenForm">
       <label>🔑 توکن گیت‌هاب</label>
       <input type="password" id="token" class="token-input" placeholder="github_pat_...">
-      <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-        <button class="btn-save-token" id="saveTokenBtn">💾 ذخیره توکن</button>
-        <a href="https://github.com/settings/tokens?type=beta" target="_blank" style="color:#2563eb; font-size:15px; font-weight:700">از این صفحه بساز ↗</a>
-      </div>
-      <div id="tokenMsg" style="margin-top:14px; font-size:16px; font-weight:700"></div>
+      <button class="btn-save-token" id="saveTokenBtn" style="margin-top:12px">💾 ذخیره توکن</button>
+      <div id="tokenMsg" style="margin-top:14px; font-weight:700"></div>
     </div>
 
     <div class="groups-section">
-      <div class="groups-header">
-        <h3>📁 انتخاب مخاطبین</h3>
-      </div>
-
+      <h3 style="margin:0 0 16px; color:var(--primary-deep)">📁 انتخاب مخاطبین</h3>
       <div class="quick-buttons">
         <button class="quick-btn primary" id="btnSelectAll">✓ همه</button>
         <button class="quick-btn clear" id="btnClearAll">✗ پاک کردن همه</button>
       </div>
-
       <div id="groupsContainer"></div>
-
       <div class="selection-summary empty" id="selectionSummary">هیچ گروهی انتخاب نشده</div>
     </div>
 
@@ -258,33 +110,11 @@
     <div class="actions">
       <button class="btn-main" id="btnSend">ارسال 🚀</button>
       <button class="btn-ghost" id="btnReload">🔄</button>
-      <button class="btn-danger" id="btnReset">🗑 پاک کردن همه</button>
     </div>
 
-    <div class="progress" id="prog"><div id="progBar"></div></div>
     <div id="status"></div>
-
   </div>
 </div>
-
-<div class="modal-backdrop" id="resetModal">
-  <div class="modal">
-    <h3>🗑 پاک کردن همه پیام‌ها</h3>
-    <div class="warning-text">
-      همه پیام‌ها، ری‌اکشن‌ها، پاسخ‌ها و بازدیدها پاک می‌شن.<br>
-      <b style="color:#16a34a">اعضا و دسته‌ها دست‌نخورده می‌مونن.</b>
-    </div>
-    <label>🔐 رمز امنیتی</label>
-    <input type="password" id="resetPassword" placeholder="••••" maxlength="4" inputmode="numeric">
-    <div class="error-msg" id="resetError"></div>
-    <div class="actions">
-      <button class="cancel" onclick="closeResetModal()">لغو</button>
-      <button class="confirm" id="confirmResetBtn" disabled>🗑 پاک کن</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
 <script>
@@ -295,7 +125,6 @@ var C = window.CONFIG;
 var API = 'https://api.github.com/repos/' + C.owner + '/' + C.repo + '/contents';
 var MSG_PATH = 'messages.json';
 var TOKEN_KEY = 'gh_token';
-var RESET_PASSWORD = '5113';
 var RAW_ALLOWED = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/allowed.json';
 var RAW_CATS = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/categories.json';
 
@@ -322,7 +151,6 @@ function logout() {
   tokenEl.value = '';
   updateTokenUI();
   setStatus('✅ توکن پاک شد. لطفاً توکن جدید وارد کن.', 'ok');
-  setTimeout(function() { setStatus(''); }, 3000);
 }
 function updateTokenUI() {
   var t = getToken();
@@ -351,7 +179,7 @@ async function loadCustomCategories() {
 }
 async function reload() {
   try {
-    setStatus('در حال بارگیری مجدد...');
+    setStatus('در حال بارگیری...');
     await loadAllowedMembers();
     await loadCustomCategories();
     renderGroups();
@@ -366,12 +194,10 @@ function renderGroups() {
   var container = document.getElementById('groupsContainer');
   var html = '';
 
-  // گروه‌های اصلی از C.groups (۶ دسته + ادمین)
-  html += '<div style="margin-bottom:8px"><h4 style="color:var(--primary-deep); font-weight:900; font-size:16px; margin:0 0 12px">📁 دسته‌های اصلی</h4></div>';
   html += '<div class="group-list">';
   Object.keys(C.groups).forEach(function(key) {
+    if (key === 'admin') return;
     var g = C.groups[key];
-    if (key === 'admin') return; // ادمین توی لیست مخاطبین نباشه
     html += '<label class="checkbox-item">';
     html += '<input type="checkbox" class="group-check" value="' + key + '">';
     html += '<span class="check"></span>';
@@ -380,7 +206,6 @@ function renderGroups() {
   });
   html += '</div>';
 
-  // افراد اختصاصی
   if (allowedMembers.length) {
     html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--border)"><h4 style="color:var(--primary-deep); font-weight:900; font-size:16px; margin:0 0 12px">👤 افراد اختصاصی</h4></div>';
     html += '<div class="group-list">';
@@ -394,7 +219,6 @@ function renderGroups() {
     html += '</div>';
   }
 
-  // دسته‌های سفارشی
   if (customCategories.length) {
     html += '<div style="margin:20px 0 8px; padding-top:16px; border-top:2px dashed var(--purple)"><h4 style="color:var(--purple); font-weight:900; font-size:16px; margin:0 0 12px">🏢 دسته‌های سفارشی</h4></div>';
     customCategories.forEach(function(cat) {
@@ -421,12 +245,6 @@ function renderGroups() {
         var catId = cb.dataset.customCat;
         var subChecks = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId + '"]');
         subChecks.forEach(function(s) { s.checked = cb.checked; });
-      } else if (cb.classList.contains('custom-sub-check')) {
-        var catId2 = cb.dataset.customCat;
-        var allSubs = document.querySelectorAll('.custom-sub-check[data-custom-cat="' + catId2 + '"]');
-        var allChecked = Array.from(allSubs).every(function(s) { return s.checked; });
-        var catCb = document.querySelector('.custom-cat-check[data-custom-cat="' + catId2 + '"]');
-        if (catCb) catCb.checked = allChecked;
       }
       updateSelectionSummary();
     });
@@ -436,11 +254,7 @@ function renderGroups() {
 
 function getSelectedGroups() {
   return Array.from(document.querySelectorAll('.group-check:checked'))
-    .filter(function(x) {
-      return !x.classList.contains('personal-check')
-          && !x.classList.contains('custom-cat-check')
-          && !x.classList.contains('custom-sub-check');
-    })
+    .filter(function(x) { return !x.classList.contains('personal-check') && !x.classList.contains('custom-cat-check') && !x.classList.contains('custom-sub-check'); })
     .map(function(x) { return x.value; });
 }
 function getSelectedPersonalMembers() {
@@ -453,7 +267,6 @@ function getSelectedCustomTopics() {
     return { name: x.dataset.customName || 'سفارشی', topic: x.dataset.customTopic };
   }).filter(function(c) { return c.topic; });
 }
-
 function updateSelectionSummary() {
   var selected = getSelectedGroups();
   var personal = getSelectedPersonalMembers();
@@ -464,11 +277,7 @@ function updateSelectionSummary() {
     summary.textContent = 'هیچ گروهی انتخاب نشده';
     summary.className = 'selection-summary empty';
   } else {
-    var parts = [];
-    if (selected.length) parts.push(selected.length + ' گروه');
-    if (personal.length) parts.push(personal.length + ' فرد');
-    if (custom.length) parts.push(custom.length + ' سفارشی');
-    summary.textContent = '✓ ' + total + ' انتخاب (' + parts.join(' + ') + ')';
+    summary.textContent = '✓ ' + total + ' انتخاب';
     summary.className = 'selection-summary';
   }
 }
@@ -556,18 +365,11 @@ async function send() {
   var file = imgFile.files[0];
   if (!text && !file) return setStatus('متن یا عکس لازمه', 'err');
 
-  var prog = document.getElementById('prog');
-  var bar = document.getElementById('progBar');
-  prog.style.display = 'block';
-  bar.style.width = '10%';
-
   try {
     var imageUrl = null;
     if (file) {
       setStatus('در حال آپلود عکس...');
-      bar.style.width = '40%';
       imageUrl = await uploadImage(file);
-      bar.style.width = '70%';
     }
 
     setStatus('در حال ثبت پیام...');
@@ -588,104 +390,14 @@ async function send() {
     });
 
     await putFile(MSG_PATH, b64encodeStr(JSON.stringify(db, null, 2)), sha, 'new message');
-    bar.style.width = '85%';
-
-    setStatus('در حال ارسال اعلان...');
-    var ntfyBase = (window.CONFIG && window.CONFIG.ntfyBase) || 'https://ntfy.sh';
-    var notifBody = (text || 'پیام جدید') + '\n\nراهنما: جهت پاسخ به مدیر روی پیام بزنید';
-    var notifTags = 'bell,envelope';
-    if (imageUrl) notifTags = 'bell,envelope,frame_with_picture';
-    var replyLink = 'https://rahbarshahed.github.io/my-messages/index.html?reply=1';
-
-    var allTopics = [];
-    selected.forEach(function(g) {
-      var grp = window.CONFIG && window.CONFIG.groups && window.CONFIG.groups[g];
-      if (grp && grp.topic) allTopics.push(grp.topic);
-    });
-    personal.forEach(function(p) {
-      if (p && p.topic) allTopics.push(p.topic);
-    });
-    custom.forEach(function(c) {
-      if (c && c.topic) allTopics.push(c.topic);
-    });
-    allTopics = Array.from(new Set(allTopics));
-
-    var notifResults = await Promise.all(allTopics.map(function(topic) {
-      return fetch(ntfyBase + '/' + topic, {
-        method: 'POST',
-        headers: {
-          'Title': 'New Message',
-          'Tags': notifTags,
-          'Priority': 'default',
-          'Actions': 'view, Reply, ' + replyLink + ', clear=true',
-          'Click': replyLink
-        },
-        body: notifBody
-      }).then(function(r) {
-        return { topic: topic, ok: r.ok, status: r.status };
-      }).catch(function(e) {
-        return { topic: topic, ok: false, error: e.message };
-      });
-    }));
-    bar.style.width = '100%';
 
     document.getElementById('msg').value = '';
     imgFile.value = ''; preview.style.display = 'none';
     var total = selected.length + personal.length + custom.length;
-    var notifOk = notifResults.filter(function(r) { return r.ok; }).length;
-
-    setStatus('✅ ارسال شد به ' + total + ' مخاطب + ' + notifOk + ' اعلان 📲', 'ok');
+    setStatus('✅ پیام ثبت شد برای ' + total + ' مخاطب', 'ok');
   } catch (e) {
     setStatus('❌ ' + e.message, 'err');
-  } finally {
-    setTimeout(function() { prog.style.display = 'none'; bar.style.width = '0'; }, 1000);
   }
-}
-
-function openResetModal() {
-  if (!getToken()) { showToast('❌ اول توکن رو وارد کن', true); return; }
-  document.getElementById('resetPassword').value = '';
-  document.getElementById('resetError').textContent = '';
-  document.getElementById('confirmResetBtn').disabled = true;
-  document.getElementById('resetModal').classList.add('show');
-  setTimeout(function() { document.getElementById('resetPassword').focus(); }, 100);
-}
-function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
-
-async function confirmReset() {
-  var pass = document.getElementById('resetPassword').value.trim();
-  if (pass !== RESET_PASSWORD) return;
-  var btn = document.getElementById('confirmResetBtn');
-  btn.disabled = true; btn.textContent = '⏳...';
-  try {
-    var token = getToken();
-    var emptyDb = { messages: [], reactions: [], replies: [], seen: [] };
-    var r = await fetch(API + '/' + MSG_PATH + '?t=' + Date.now(), { headers: { Authorization: 'token ' + token } });
-    if (!r.ok) throw new Error('خطا');
-    var j = await r.json();
-    await fetch(API + '/' + MSG_PATH, {
-      method: 'PUT',
-      headers: { Authorization: 'token ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: 'reset all messages',
-        content: b64encodeStr(JSON.stringify(emptyDb, null, 2)),
-        sha: j.sha
-      })
-    });
-    localStorage.removeItem('seenSent'); localStorage.removeItem('feedLimit');
-    closeResetModal(); showToast('✅ پاک شد!');
-    setTimeout(function() { reload(); }, 800);
-  } catch (e) {
-    document.getElementById('resetError').textContent = '❌ ' + e.message;
-    btn.disabled = false; btn.textContent = '🗑 پاک کن';
-  }
-}
-
-function showToast(msg, isError) {
-  var toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = 'toast show' + (isError ? ' err' : '');
-  setTimeout(function() { toast.classList.remove('show'); }, 3000);
 }
 
 document.getElementById('saveTokenBtn').addEventListener('click', saveToken);
@@ -693,29 +405,15 @@ document.getElementById('btnSelectAll').addEventListener('click', selectAll);
 document.getElementById('btnClearAll').addEventListener('click', clearAll);
 document.getElementById('btnSend').addEventListener('click', send);
 document.getElementById('btnReload').addEventListener('click', reload);
-document.getElementById('btnReset').addEventListener('click', openResetModal);
-
-document.getElementById('resetPassword').addEventListener('input', function(e) {
-  var val = e.target.value.trim();
-  var btn = document.getElementById('confirmResetBtn');
-  var err = document.getElementById('resetError');
-  if (val.length === 0) { btn.disabled = true; err.textContent = ''; }
-  else if (val === RESET_PASSWORD) { btn.disabled = false; err.textContent = '✅ رمز صحیح'; err.style.color = '#16a34a'; }
-  else { btn.disabled = true; err.textContent = '❌ رمز اشتباه'; err.style.color = '#dc2626'; }
-});
-
-document.getElementById('confirmResetBtn').addEventListener('click', confirmReset);
-document.getElementById('resetModal').addEventListener('click', function(e) {
-  if (e.target.id === 'resetModal') closeResetModal();
-});
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeResetModal();
-});
 
 tokenEl.value = getToken() || '';
 updateTokenUI();
 reload();
+
+window.saveToken = saveToken;
+window.logout = logout;
+window.selectAll = selectAll;
+window.clearAll = clearAll;
 
 })();
 </script>
