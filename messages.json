@@ -65,6 +65,18 @@
       "personalRecipients": [],
       "customRecipients": [],
       "time": "2026-12-31T12:23:59.050Z"
+    },
+    {
+      "id": "f9d535a3-6b4c-4b0a-90d8-1c49798c9e04",
+      "text": "سص",
+      "groups": [
+        "nahj",
+        "ekhtesasi"
+      ],
+      "group": "nahj",
+      "personalRecipients": [],
+      "customRecipients": [],
+      "time": "2026-12-31T12:24:11.566Z"
     }
   ],
   "reactions": [],
