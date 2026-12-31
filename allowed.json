@@ -12,6 +12,14 @@
         "ekhtesasi"
       ],
       "province": "ستاد"
+    },
+    {
+      "phone": "09389226116",
+      "name": "خودم جهت تست",
+      "groups": [
+        "nasim1"
+      ],
+      "province": "تست"
     }
   ]
 }
