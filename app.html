@@ -9,19 +9,55 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="./style.css">
+<style>
+  .header-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    color: #1e40af;
+    font-size: 18px;
+    text-decoration: none;
+    margin: 0 2px;
+    border: 1px solid #bfdbfe;
+    transition: all .2s;
+  }
+  .header-actions a:hover {
+    background: #fff;
+    transform: scale(1.05);
+  }
+  .header-actions button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .header-actions button:hover {
+    background: #fff;
+    transform: scale(1.05);
+  }
+</style>
 </head>
 <body>
 
   <header class="header">
     <h1>سامانه پیام‌رسان سما</h1>
     <div class="header-actions">
-      <a href="./stats.html" title="آمار" style="font-size:20px; text-decoration:none;">📊</a>
-      <a href="./members.html" title="مدیریت اعضا" style="font-size:20px; text-decoration:none;">👥</a>
-      <a href="./send.html" title="ارسال پیام" style="font-size:20px; text-decoration:none;">📤</a>
-      <button id="settingsBtn">⚙️</button>
-      <button id="refreshBtn">🔄</button>
-      <button id="logoutAdminBtn" hidden>🚪</button>
-      <a id="adminEntry" href="./send.html" hidden>👑</a>
+      <a href="./stats.html" title="آمار">📊</a>
+      <a href="./members.html" title="مدیریت اعضا">👥</a>
+      <a href="./send.html" title="ارسال پیام">📤</a>
+      <button id="settingsBtn" title="تنظیمات">⚙️</button>
+      <button id="refreshBtn" title="بروزرسانی">🔄</button>
+      <button id="logoutAdminBtn" title="خروج از ادمین" hidden>🚪</button>
+      <a id="adminEntry" href="./send.html" title="پنل ادمین" hidden>👑</a>
     </div>
   </header>
 
