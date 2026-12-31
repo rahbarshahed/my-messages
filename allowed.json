@@ -1,12 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09195426733",
-      "name": "تست",
-      "groups": [
-        "rabetin"
-      ],
-      "province": "ی"
-    }
-  ]
+  "allowed": []
 }
