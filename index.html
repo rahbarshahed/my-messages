@@ -73,6 +73,7 @@
 <script>
 const C = window.CONFIG;
 const ALLOWED_URL = `https://raw.githubusercontent.com/${C.owner}/${C.repo}/${C.branch}/allowed.json`;
+const ADMIN_PHONE = '09192946413';
 
 const form = document.getElementById('loginForm');
 const phone = document.getElementById('phone');
@@ -122,6 +123,19 @@ form.onsubmit = async (e) => {
   submitBtn.disabled = true;
   showStatus('loading', 'در حال بررسی شماره... <span class="spinner"></span>');
 
+  // مدیر همیشه مجاز است
+  if (phoneNum === ADMIN_PHONE) {
+    localStorage.setItem('myName', 'مدیر سامانه');
+    localStorage.setItem('myGroups', JSON.stringify(['admin']));
+    localStorage.setItem('myGroup', 'admin');
+    localStorage.setItem('myPhone', ADMIN_PHONE);
+    localStorage.setItem('registered', 'true');
+    localStorage.setItem('isAdmin', 'true');
+    showStatus('ok', '✅ خوش آمدی مدیر!<br>در حال انتقال به سما...');
+    setTimeout(() => { location.href = './index.html'; }, 1200);
+    return;
+  }
+
   if (!allowedList) {
     const ok = await loadAllowed();
     if (!ok) {
@@ -147,7 +161,7 @@ form.onsubmit = async (e) => {
     localStorage.setItem('myPersonalTopic', user.personalTopic || '');
     localStorage.setItem('myProvince', user.province || '');
     localStorage.setItem('registered', 'true');
-    if (user.phone === '09192946413') {
+    if (user.phone === ADMIN_PHONE) {
       localStorage.setItem('isAdmin', 'true');
     }
     showStatus('ok', `✅ خوش آمدی ${user.name}!<br>در حال انتقال به سما...`);
@@ -158,22 +172,24 @@ form.onsubmit = async (e) => {
   }
 };
 
-// ═══════════════════════════════════════════════════════
-// 🚀 شروع: هر بار allowed.json را چک کن
-// ═══════════════════════════════════════════════════════
 (async () => {
-  // اگر قبلاً وارد شده، باز هم allowed.json را چک کن
   if (localStorage.getItem('registered') === 'true' && localStorage.getItem('myName')) {
+    const savedPhone = localStorage.getItem('myPhone') || '';
+
+    // مدیر همیشه مجاز است
+    if (savedPhone === ADMIN_PHONE) {
+      localStorage.setItem('isAdmin', 'true');
+      location.href = './index.html';
+      return;
+    }
+
     const ok = await loadAllowed();
     if (ok && allowedList) {
-      const phone = localStorage.getItem('myPhone') || '';
-      const user = allowedList.find(u => u.phone === phone);
+      const user = allowedList.find(u => u.phone === savedPhone);
       if (user) {
-        // کاربر هنوز مجاز است → برو به صفحه اصلی
         location.href = './index.html';
         return;
       } else {
-        // کاربر حذف شده → پاک کردن localStorage و نمایش پیام
         localStorage.clear();
         showStatus('err', '❌ متاسفانه شما عضو گروه نیستید.<br><small style="font-weight:600">با مدیر سامانه تماس بگیرید</small>');
         return;
@@ -181,7 +197,6 @@ form.onsubmit = async (e) => {
     }
   }
 
-  // بارگیری لیست مجاز
   showStatus('loading', 'در حال بارگذاری... <span class="spinner"></span>');
   const ok = await loadAllowed();
   if (ok) {
