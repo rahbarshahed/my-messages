@@ -17,11 +17,21 @@
       "phone": "09389226116",
       "name": "یسیس",
       "groups": [
-        "nahj",
-        "nasim1",
         "nasim"
       ],
       "province": "یسشیس"
+    },
+    {
+      "phone": "09195426733",
+      "name": "تماهرن",
+      "groups": [
+        "nahj",
+        "nasim1",
+        "nasim",
+        "rabetin",
+        "kheyrin",
+        "ekhtesasi"
+      ]
     }
   ]
 }
