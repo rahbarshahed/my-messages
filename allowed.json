@@ -1,12 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09192946413",
-      "name": "مهدی سلیمانی آشتیانی",
-      "groups": [
-        "ekhtesasi"
-      ],
-      "province": "ستاد"
-    }
-  ]
+  "allowed": []
 }
