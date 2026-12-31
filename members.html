@@ -708,7 +708,7 @@ async function deleteMember(index) {
   try {
     await saveToGitHub('حذف عضو: ' + m.name);
     showToast('🗑 حذف شد');
-    await loadMembers();
+    await loadMembers(); // بارگذاری مجدد از گیت‌هاب برای اطمینان
   } catch(e) {
     members = oldMembers;
     showToast('❌ ' + e.message, true);
