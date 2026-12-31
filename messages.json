@@ -191,6 +191,21 @@
       "group": "kheyrin",
       "customRecipients": [],
       "time": "2026-12-31T13:07:51.054Z"
+    },
+    {
+      "id": "bf30e379-0046-4554-b0ad-76704caee478",
+      "text": "تست",
+      "groups": [
+        "rabetin"
+      ],
+      "group": "rabetin",
+      "personalRecipients": [
+        {
+          "name": "تست",
+          "phone": "09195426733"
+        }
+      ],
+      "time": "2026-12-31T13:47:55.322Z"
     }
   ],
   "reactions": [],
