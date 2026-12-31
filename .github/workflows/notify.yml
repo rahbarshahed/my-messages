@@ -14,7 +14,7 @@ jobs:
       - name: Detect new messages & push to ntfy
         env:
           NTFY: https://ntfy.sh
-          PWA_URL: https://solimaniashteyani-crypto.github.io/my-messages/
+          PWA_URL: https://rahbarshahed.github.io/my-messages/
         run: |
           set -e
 
