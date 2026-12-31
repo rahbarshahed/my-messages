@@ -16,14 +16,22 @@
     <h1>سامانه پیام‌رسان سما</h1>
   </header>
 
+  <!-- دکمه‌های مخفی برای app.js -->
+  <div style="display:none">
+    <button id="settingsBtn"></button>
+    <button id="refreshBtn"></button>
+    <button id="logoutAdminBtn"></button>
+    <a id="adminEntry" href="./send.html"></a>
+  </div>
+
   <div id="offline" hidden>📴 آفلاین</div>
   <div id="status" class="status"></div>
 
   <div id="tabs" class="tabs"></div>
   <div id="feed" class="feed"></div>
 
-  <!-- منوی مخفی مدیر (فقط در پایین صفحه) -->
-  <div id="adminFooter" style="display:none; text-align:center; padding:20px; gap:10px;">
+  <!-- لینک‌های مدیریتی: فقط برای مدیر -->
+  <div id="adminFooter" style="display:none; text-align:center; padding:20px;">
     <a href="./stats.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">📊 آمار</a>
     <a href="./members.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">👥 اعضا</a>
     <a href="./send.html" style="margin:0 6px; color:#1e40af; text-decoration:none; font-weight:700;">📤 ارسال پیام</a>
@@ -59,7 +67,7 @@
   <script src="db.js"></script>
   <script src="app.js"></script>
   <script>
-    // نمایش لینک‌های مدیریتی در پایین صفحه برای مدیر
+    // نمایش لینک‌های مدیریتی فقط برای مدیر
     if (localStorage.getItem('isAdmin') === 'true') {
       document.getElementById('adminFooter').style.display = 'block';
     }
