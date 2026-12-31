@@ -1,13 +1,3 @@
 {
-  "allowed": [
-    {
-      "phone": "09192946413",
-      "name": "مهدی سلیمانی آشتیانی",
-      "groups": [
-        "admin"
-      ],
-      "personalTopic": "chal-v11-mhdy-slymany-ashtyan-hiw9",
-      "province": "قم"
-    }
-  ]
+  "allowed": []
 }
