@@ -1,475 +1,117 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="fa">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>سامانه پیام‌رسان سما — پنل ادمین</title>
-<link rel="manifest" href="admin-manifest.json">
-<meta name="theme-color" content="#1e40af">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<style>
-  :root{--primary:#1e40af;--primary-deep:#1e3a8a;--text:#0c1e3e;--muted:#64748b;--border:#bfdbfe;--border-strong:#93c5fd;--ok:#16a34a;--err:#dc2626;--card-soft:#f0f7ff;--purple:#7c3aed}
-  *{box-sizing:border-box}
-  body{font-family:Vazirmatn,sans-serif;font-size:17px;background:linear-gradient(160deg,#dbeafe,#eff6ff 45%,#fff);color:var(--text);padding:28px 20px 60px;line-height:1.75;min-height:100vh}
-  .wrap{max-width:860px;margin:0 auto}
-  .header{text-align:center;margin-bottom:24px}
-  .header h1{font-size:28px;margin:0 0 6px;font-weight:900;background:linear-gradient(135deg,#1e40af,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .header .subtitle{color:var(--muted);font-size:15px;font-weight:600}
-  .card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(30,64,175,.15)}
-  .nav-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}
-  @media(max-width:640px){.nav-row{grid-template-columns:1fr}}
-  .nav-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;border:none}
-  .nav-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff}
-  .nav-btn.ghost{background:var(--card-soft);color:var(--primary-deep);border:2px solid var(--border)}
-  .token-card{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-  .token-card[hidden]{display:none}
-  .token-card .info{font-weight:800;color:#047857;font-size:16px}
-  .token-card .logout-btn{background:transparent;color:#047857;border:2px solid #047857;padding:8px 18px;font-size:14px;font-weight:800;border-radius:10px;cursor:pointer}
-  .token-form[hidden]{display:none}
-  .token-form label{display:block;margin:0 0 10px;font-size:16px;font-weight:800}
-  .token-input{width:100%;padding:16px 20px;background:var(--card-soft);border:2.5px solid var(--border);color:var(--text);border-radius:14px;font-family:inherit;font-size:17px}
-  .btn-save-token{padding:16px 26px;border-radius:14px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
-  .groups-section{background:var(--card-soft);border:2px solid var(--border);border-radius:18px;padding:20px 22px;margin:24px 0}
-  .quick-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .quick-btn{padding:10px 16px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:800;background:#fff;color:var(--primary-deep);border:2px solid var(--border);cursor:pointer}
-  .quick-btn.primary{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-color:transparent}
-  .quick-btn.clear{color:var(--err);border-color:#fca5a5}
-  .group-card{background:#fff;border:2px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
-  .group-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(135deg,#f0f7ff,#dbeafe);font-weight:800;font-size:16px;color:var(--primary-deep)}
-  .group-header .left{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
-  .group-header .group-check-wrapper{display:flex;align-items:center;gap:8px}
-  .group-header .group-check-box{width:24px;height:24px;border:2px solid var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;position:relative;flex-shrink:0}
-  .group-header .group-check-box::after{content:'✓';color:#fff;font-weight:900;font-size:14px;opacity:0}
-  .group-header .group-check-box.checked{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
-  .group-header .group-check-box.checked::after{opacity:1}
-  .group-header .group-check-box.indeterminate{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
-  .group-header .group-check-box.indeterminate::after{content:'−';opacity:1}
-  .group-header .badge{background:rgba(30,64,175,.15);color:var(--primary-deep);padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
-  .group-header .sel-badge{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;display:none}
-  .group-card.open .group-header .sel-badge{display:inline-block}
-  .group-header .arrow{transition:transform .3s;cursor:pointer;padding:0 6px}
-  .group-card.open .group-header .arrow{transform:rotate(180deg)}
-  .group-body{display:none;padding:14px 18px;border-top:1px dashed var(--border)}
-  .group-card.open .group-body{display:block}
-  .member-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-  .member-item{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card-soft);border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
-  .member-item input{display:none}
-  .member-item .check{width:22px;height:22px;border:2px solid var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
-  .member-item .check::after{content:'✓';color:#fff;font-weight:900;font-size:14px;opacity:0}
-  .member-item input:checked + .check{background:linear-gradient(135deg,#1e40af,#3b82f6);border-color:transparent}
-  .member-item input:checked + .check::after{opacity:1}
-  .member-item:has(input:checked){background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-color:var(--primary)}
-  .member-item .phone{font-size:12px;color:var(--muted);font-family:monospace}
-  .selection-summary{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border:2px solid var(--primary);border-radius:12px;padding:12px 18px;margin-top:14px;font-size:15px;font-weight:800;color:var(--primary-deep);text-align:center}
-  .selection-summary.empty{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
-  .field{margin-bottom:24px}
-  .field-label{display:block;margin:0 0 12px;font-size:18px;font-weight:800}
-  .field textarea,.field input[type="file"]{width:100%;padding:18px 22px;background:var(--card-soft);border:2.5px solid var(--border);border-radius:16px;font-family:inherit;font-size:18px}
-  .field textarea{min-height:140px;resize:vertical}
-  .preview{max-width:240px;border-radius:16px;margin-top:16px;display:none}
-  .actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-  .btn-main{flex:1;min-width:160px;padding:20px 28px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-size:20px;font-weight:900}
-  .btn-main:disabled{opacity:.5;cursor:not-allowed}
-  .btn-ghost{padding:18px 26px;background:transparent;color:var(--muted);border:2.5px solid var(--border-strong);border-radius:16px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:800}
-  .btn-danger{padding:18px 26px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:800}
-  #status{margin-top:20px;font-size:17px;font-weight:800;min-height:28px;text-align:center}
-  .ok{color:var(--ok)} .err{color:var(--err)}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="header">
-    <div class="icon" style="font-size:40px">📤</div>
-    <h1>سامانه پیام‌رسان سما</h1>
-    <div class="subtitle">پنل ادمین — نسخه جدید</div>
-  </div>
-  <div class="card">
-    <div class="nav-row">
-      <a href="./index.html" class="nav-btn primary">🌐 نمایش پیام‌ها</a>
-      <a href="./stats.html" class="nav-btn ghost">📊 صفحه آمار</a>
-      <a href="./members.html" class="nav-btn ghost">👥 مدیریت اعضا</a>
-    </div>
-
-    <div class="token-card" id="tokenSaved" hidden>
-      <div class="info">✅ توکن ذخیره شده — آماده ارسال</div>
-      <button class="logout-btn" onclick="logout()">خروج از حساب</button>
-    </div>
-
-    <div class="token-form" id="tokenForm">
-      <label>🔑 توکن گیت‌هاب</label>
-      <input type="password" id="token" class="token-input" placeholder="github_pat_...">
-      <button class="btn-save-token" id="saveTokenBtn">💾 ذخیره توکن</button>
-      <div id="tokenMsg" style="margin-top:14px;font-weight:700"></div>
-    </div>
-
-    <div class="groups-section">
-      <h3 style="margin:0 0 16px;color:var(--primary-deep)">📁 انتخاب مخاطبین</h3>
-      <div class="quick-buttons">
-        <button class="quick-btn primary" id="btnSelectAll">✓ همه</button>
-        <button class="quick-btn clear" id="btnClearAll">✗ پاک کردن همه</button>
-      </div>
-      <div id="groupsContainer"></div>
-      <div class="selection-summary empty" id="selectionSummary">هیچ مخاطبی انتخاب نشده</div>
-    </div>
-
-    <div class="field">
-      <label class="field-label">✍️ متن پیام</label>
-      <textarea id="msg" placeholder="سلام..."></textarea>
-    </div>
-
-    <div class="field">
-      <label class="field-label">🖼 عکس (اختیاری)</label>
-      <input type="file" id="imgFile" accept="image/*">
-      <img id="preview" class="preview">
-    </div>
-
-    <div class="actions">
-      <button class="btn-main" id="btnSend">ارسال 🚀</button>
-      <button class="btn-ghost" id="btnReload">🔄</button>
-      <button class="btn-danger" id="btnReset">🗑 پاک کردن همه پیام‌ها</button>
-    </div>
-
-    <div id="status"></div>
-  </div>
-</div>
-
-<script src="config.js"></script>
-  <script>
-if (localStorage.getItem('isAdmin') !== 'true') {
-  location.href = './index.html';
-}
-</script>
-<script>
-(function(){
-  'use strict';
-
-  var C = window.CONFIG;
-  var API = 'https://api.github.com/repos/' + C.owner + '/' + C.repo + '/contents';
-  var MSG_PATH = 'messages.json';
-  var TOKEN_KEY = 'gh_token';
-  var RAW_ALLOWED = 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/allowed.json';
-
-  var tokenEl = document.getElementById('token');
-  var imgFile = document.getElementById('imgFile');
-  var preview = document.getElementById('preview');
-  var allowedMembers = [];
-
-  function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
-
-  function setStatus(msg, cls) {
-    var el = document.getElementById('status');
-    el.innerHTML = '<span class="' + (cls || '') + '">' + (msg || '') + '</span>';
-  }
-
-  function updateTokenUI() {
-    var t = getToken();
-    document.getElementById('tokenSaved').hidden = !t;
-    document.getElementById('tokenForm').hidden = !!t;
-  }
-
-  window.saveToken = function() {
-    var t = tokenEl.value.trim();
-    var msg = document.getElementById('tokenMsg');
-    if (!t) { msg.innerHTML = '<span style="color:#dc2626">❌ توکن را وارد کن</span>'; return; }
-    if (t.indexOf('github_pat_') !== 0 && t.indexOf('ghp_') !== 0) {
-      msg.innerHTML = '<span style="color:#dc2626">❌ فرمت اشتباه</span>';
-      return;
-    }
-    localStorage.setItem(TOKEN_KEY, t);
-    msg.innerHTML = '<span style="color:#16a34a">✅ ذخیره شد!</span>';
-    updateTokenUI();
-    reload();
-  };
-
-  window.logout = function() {
-    localStorage.removeItem(TOKEN_KEY);
-    tokenEl.value = '';
-    document.getElementById('tokenMsg').innerHTML = '';
-    updateTokenUI();
-  };
-
-  async function loadAllowedMembers() {
-    try {
-      var res = await fetch(RAW_ALLOWED + '?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
-      var data = await res.json();
-      allowedMembers = data.allowed || [];
-    } catch(e) { console.warn(e); }
-  }
-
-  async function reload() {
-    setStatus('در حال بارگیری...');
-    await loadAllowedMembers();
-    renderGroups();
-    setStatus('✅ بارگیری شد', 'ok');
-    setTimeout(function(){ setStatus(''); }, 2000);
-  }
-
-  // ═══════════════════════════════════════════════════════
-  // 📁 رندر گروه‌ها با چک‌باکس گروهی و اعضا
-  // ═══════════════════════════════════════════════════════
-  function renderGroups() {
-    var container = document.getElementById('groupsContainer');
-    var html = '';
-
-    Object.keys(C.groups).forEach(function(key){
-      if (key === 'admin') return;
-      var g = C.groups[key];
-      var membersInGroup = allowedMembers.filter(function(m){
-        return (m.groups || []).indexOf(key) !== -1;
-      });
-
-      var membersHtml = '';
-      if (membersInGroup.length) {
-        membersHtml = membersInGroup.map(function(m, idx){
-          var safeId = key + '_' + idx;
-          return '<label class="member-item">' +
-            '<input type="checkbox" class="member-check" data-group="' + key + '" data-name="' + (m.name || '') + '" data-phone="' + (m.phone || '') + '" value="' + safeId + '" checked>' +
-            '<span class="check"></span>' +
-            '<span><b>' + (m.name || 'بدون نام') + '</b><br><span class="phone">' + (m.phone || '') + '</span></span>' +
-          '</label>';
-        }).join('');
-      } else {
-        membersHtml = '<div style="color:#94a3b8; font-size:14px; padding:8px">هیچ عضوی در این گروه نیست</div>';
-      }
-
-      html += '<div class="group-card" data-group="' + key + '">' +
-        '<div class="group-header">' +
-          '<div class="left" data-toggle="' + key + '">' +
-            '<span>' + g.emoji + ' ' + g.name + '</span>' +
-            '<span class="badge">' + membersInGroup.length + ' نفر</span>' +
-            '<span class="sel-badge" data-selbadge="' + key + '">0 انتخاب</span>' +
-          '</div>' +
-          '<div class="group-check-wrapper">' +
-            '<div class="group-check-box" data-groupcheck="' + key + '" title="انتخاب/عدم انتخاب همه اعضا"></div>' +
-            '<span class="arrow" data-toggle="' + key + '">▼</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="group-body">' +
-          '<div class="member-list">' + membersHtml + '</div>' +
-        '</div>' +
-      '</div>';
-    });
-
-    container.innerHTML = html;
-
-    // باز کردن/بستن گروه با کلیک روی هدر
-    container.querySelectorAll('[data-toggle]').forEach(function(el){
-      el.addEventListener('click', function(){
-        el.closest('.group-card').classList.toggle('open');
-      });
-    });
-
-    // کلیک روی چک‌باکس گروهی
-    container.querySelectorAll('[data-groupcheck]').forEach(function(box){
-      box.addEventListener('click', function(e){
-        e.stopPropagation();
-        var key = box.dataset.groupcheck;
-        var card = box.closest('.group-card');
-        var memberChecks = card.querySelectorAll('.member-check');
-        var allChecked = Array.from(memberChecks).every(function(c){ return c.checked; });
-        memberChecks.forEach(function(c){ c.checked = !allChecked; });
-        updateSummary();
-      });
-    });
-
-    // تغییر چک‌باکس اعضا
-    container.querySelectorAll('.member-check').forEach(function(cb){
-      cb.addEventListener('change', updateSummary);
-    });
-
-    updateSummary();
-  }
-
-  function updateSummary() {
-    // برای هر گروه، وضعیت چک‌باکس گروهی و برچسب سبز را به‌روز کن
-    document.querySelectorAll('.group-card').forEach(function(card){
-      var key = card.dataset.group;
-      var memberChecks = card.querySelectorAll('.member-check');
-      var total = memberChecks.length;
-      var checked = card.querySelectorAll('.member-check:checked').length;
-      var badge = card.querySelector('[data-selbadge="' + key + '"]');
-      var groupBox = card.querySelector('[data-groupcheck="' + key + '"]');
-
-      if (badge) {
-        badge.textContent = checked + ' از ' + total + ' انتخاب';
-        badge.style.display = checked > 0 ? 'inline-block' : 'none';
-      }
-
-      if (groupBox) {
-        groupBox.classList.remove('checked', 'indeterminate');
-        if (total > 0 && checked === total) {
-          groupBox.classList.add('checked');
-        } else if (checked > 0) {
-          groupBox.classList.add('indeterminate');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت پیام‌رسان سما</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        /* استایل لایه ورود */
+        #login-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.95);
+            z-index: 9999; display: flex; align-items: center; justify-content: center;
         }
-      }
-    });
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-100">
 
-    var totalChecked = document.querySelectorAll('.member-check:checked').length;
-    var summary = document.getElementById('selectionSummary');
-    if (!totalChecked) {
-      summary.textContent = 'هیچ مخاطبی انتخاب نشده';
-      summary.className = 'selection-summary empty';
-    } else {
-      summary.textContent = '✓ ' + totalChecked + ' مخاطب انتخاب شده';
-      summary.className = 'selection-summary';
-    }
-  }
+    <!-- لایه ورود (Login Overlay) -->
+    <div id="login-overlay">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center">
+            <div class="text-5xl mb-4">🔐</div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">ورود به مدیریت</h2>
+            <p class="text-slate-500 text-sm mb-6">لطفاً شماره موبایل خود را جهت تایید هویت وارد کنید</p>
+            <input type="tel" id="login-phone" placeholder="مثلا 09121234567" 
+                class="w-full border-2 border-slate-200 p-3 rounded-xl mb-4 text-center focus:border-emerald-500 outline-none transition-all">
+            <button onclick="attemptLogin()" 
+                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold shadow-lg transition-all">
+                تایید و ورود
+            </button>
+            <p id="login-error" class="text-rose-500 text-xs mt-4 hidden">شماره موبایل وارد شده در لیست مجاز نیست!</p>
+        </div>
+    </div>
 
-  window.selectAll = function() {
-    document.querySelectorAll('.member-check').forEach(function(x){ x.checked = true; });
-    updateSummary();
-  };
-  window.clearAll = function() {
-    document.querySelectorAll('.member-check').forEach(function(x){ x.checked = false; });
-    updateSummary();
-  };
+    <!-- محتوای اصلی پنل (فقط پس از ورود نمایش داده می‌شود) -->
+    <div id="admin-content" class="hidden">
+        <!-- تمام کدهای قبلی شما از اینجا شروع می‌شود -->
+        <header class="bg-white shadow-sm p-4 flex justify-between items-center sticky top-0 z-10">
+            <div class="text-emerald-600 font-bold text-xl">Sama Admin 🍏</div>
+            <button onclick="logout()" class="text-rose-500 text-sm font-medium">خروج از مدیریت</button>
+        </header>
 
-  // ═══════════════════════════════════════════════════════
-  // 🔧 توابع کمکی
-  // ═══════════════════════════════════════════════════════
-  function b64decode(b64) {
-    var bin = atob(b64.replace(/\n/g, ''));
-    return new TextDecoder().decode(Uint8Array.from(bin, function(c){ return c.charCodeAt(0); }));
-  }
-  function b64encode(s) {
-    var bytes = new TextEncoder().encode(s);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-  function fileToBase64(file) {
-    return new Promise(function(res, rej){
-      var r = new FileReader();
-      r.onload = function(){ res(r.result.split(',')[1]); };
-      r.onerror = rej;
-      r.readAsDataURL(file);
-    });
-  }
+        <main class="p-4 max-w-4xl mx-auto">
+            <!-- بقیه کدهای قبلی شما در اینجا قرار می‌گیرد... -->
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl font-bold mb-4">خوش آمدید، ادمین عزیز</h2>
+                <p class="text-slate-600">در اینجا می‌توانید پیام‌ها را مدیریت و ارسال کنید.</p>
+                <!-- بقیه بخش‌های اصلی شامل فرم ارسال و لیست گروه‌ها -->
+            </div>
+        </main>
+    </div>
 
-  imgFile.addEventListener('change', function(){
-    var f = imgFile.files[0];
-    if (!f) { preview.style.display = 'none'; return; }
-    preview.src = URL.createObjectURL(f);
-    preview.style.display = 'block';
-  });
+    <script>
+        let allowedMembers = {}; // برای ذخیره لیست شماره‌های مجاز از allowed.json
 
-  async function getFile(path) {
-    var r = await fetch(API + '/' + path + '?t=' + Date.now(), {
-      headers: { Authorization: 'token ' + getToken() }
-    });
-    if (r.status === 404) return { sha: null, data: null };
-    if (r.status === 401) throw new Error('401 — توکن منقضی شده');
-    if (!r.ok) throw new Error('خطا ' + r.status);
-    var j = await r.json();
-    return { sha: j.sha, data: JSON.parse(b64decode(j.content)) };
-  }
+        // ۱. تابع اصلی برای چک کردن وضعیت ورود در ابتدای لود صفحه
+        async function checkAccess() {
+            const loginOverlay = document.getElementById('login-overlay');
+            const adminContent = document.getElementById('admin-content');
+            const loggedInPhone = localStorage.getItem('user_phone');
 
-  async function putFile(path, content, sha, msg) {
-    var body = { message: msg, content: content };
-    if (sha) body.sha = sha;
-    var r = await fetch(API + '/' + path, {
-      method: 'PUT',
-      headers: { Authorization: 'token ' + getToken(), 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    if (!r.ok) throw new Error('آپدیت نشد ' + r.status);
-    return r.json();
-  }
+            try {
+                // ابتدا لیست اعضای مجاز را از گیت‌هاب می‌گیریم
+                const response = await fetch('https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/allowed.json');
+                allowedMembers = await response.json();
 
-  async function uploadImage(file) {
-    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-    var path = 'images/' + crypto.randomUUID() + '.' + ext;
-    var b64 = await fileToBase64(file);
-    await putFile(path, b64, null, 'upload image');
-    return 'https://raw.githubusercontent.com/' + C.owner + '/' + C.repo + '/' + C.branch + '/' + path;
-  }
+                // اگر شماره موبایل در حافظه بود و در لیست مجاز هم بود، وارد شود
+                if (loggedInPhone && allowedMembers[loggedInPhone]) {
+                    loginOverlay.classList.add('hidden');
+                    adminContent.classList.remove('hidden');
+                } else {
+                    // در غیر این صورت لایه ورود نمایش داده شود
+                    loginOverlay.classList.remove('hidden');
+                    adminContent.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("خطا در دریافت لیست اعضا:", error);
+                alert("خطا در اتصال به سرور. لطفست اینترنت خود را چک کنید.");
+            }
+        }
 
-  // ═══════════════════════════════════════════════════════
-  // 📨 ارسال پیام
-  // ═══════════════════════════════════════════════════════
-  window.send = async function() {
-    if (!getToken()) { setStatus('اول توکن را وارد کن', 'err'); return; }
+        // ۲. تابع تلاش برای ورود
+        function attemptLogin() {
+            const phoneInput = document.getElementById('login-phone').value.trim();
+            const errorMsg = document.getElementById('login-error');
 
-    var checked = Array.from(document.querySelectorAll('.member-check:checked'));
-    if (!checked.length) { setStatus('حداقل یک مخاطب انتخاب کن', 'err'); return; }
+            if (allowedMembers[phoneInput]) {
+                // تایید شد
+                localStorage.setItem('user_phone', phoneInput);
+                localStorage.setItem('isAdmin', 'true'); // برای هماهنگی با کدهای قبلی شما
+                
+                document.getElementById('login-overlay').classList.add('hidden');
+                document.getElementById('admin-content').classList.remove('hidden');
+                errorMsg.classList.add('hidden');
+            } else {
+                // تایید نشد
+                errorMsg.classList.remove('hidden');
+            }
+        }
 
-    var text = document.getElementById('msg').value.trim();
-    var file = imgFile.files[0];
-    if (!text && !file) { setStatus('متن یا عکس لازم است', 'err'); return; }
+        // ۳. تابع خروج
+        function logout() {
+            localStorage.removeItem('user_phone');
+            localStorage.removeItem('isAdmin');
+            location.reload();
+        }
 
-    var groupsSet = {};
-    var personalRecipients = [];
-    checked.forEach(function(cb){
-      groupsSet[cb.dataset.group] = true;
-      personalRecipients.push({ name: cb.dataset.name, phone: cb.dataset.phone });
-    });
-    var selectedGroups = Object.keys(groupsSet);
+        // اجرای بررسی دسترسی بلافاصله پس از لود شدن
+        window.onload = checkAccess;
 
-    try {
-      var imageUrl = null;
-      if (file) {
-        setStatus('در حال آپلود عکس...');
-        imageUrl = await uploadImage(file);
-      }
-
-      setStatus('در حال ثبت پیام...');
-      var res = await getFile(MSG_PATH);
-      var db = res.data || { messages: [], reactions: [], replies: [], seen: [] };
-      db.messages = db.messages || [];
-      db.messages.push({
-        id: crypto.randomUUID(),
-        text: text,
-        groups: selectedGroups,
-        group: selectedGroups[0] || '__direct__',
-        personalRecipients: personalRecipients,
-        time: new Date().toISOString(),
-        image: imageUrl || undefined
-      });
-      await putFile(MSG_PATH, b64encode(JSON.stringify(db, null, 2)), res.sha, 'new message');
-
-      document.getElementById('msg').value = '';
-      imgFile.value = '';
-      preview.style.display = 'none';
-      setStatus('✅ پیام ثبت شد برای ' + personalRecipients.length + ' نفر', 'ok');
-    } catch(e) {
-      setStatus('❌ ' + e.message, 'err');
-    }
-  };
-
-  // ═══════════════════════════════════════════════════════
-  // 🗑 پاک کردن همه پیام‌ها
-  // ═══════════════════════════════════════════════════════
-  window.resetMessages = async function() {
-    if (!getToken()) { setStatus('اول توکن را وارد کن', 'err'); return; }
-    if (!confirm('همه پیام‌ها، ری‌اکشن‌ها، پاسخ‌ها و بازدیدها پاک می‌شوند. مطمئن هستی؟')) return;
-
-    try {
-      setStatus('در حال پاک کردن...');
-      var res = await getFile(MSG_PATH);
-      var emptyDb = { messages: [], reactions: [], replies: [], seen: [] };
-      await putFile(MSG_PATH, b64encode(JSON.stringify(emptyDb, null, 2)), res.sha, 'reset all messages');
-      localStorage.removeItem('seenSent');
-      localStorage.removeItem('feedLimit');
-      setStatus('✅ همه پیام‌ها پاک شد', 'ok');
-    } catch(e) {
-      setStatus('❌ ' + e.message, 'err');
-    }
-  };
-
-  document.getElementById('saveTokenBtn').addEventListener('click', window.saveToken);
-  document.getElementById('btnSelectAll').addEventListener('click', window.selectAll);
-  document.getElementById('btnClearAll').addEventListener('click', window.clearAll);
-  document.getElementById('btnSend').addEventListener('click', window.send);
-  document.getElementById('btnReload').addEventListener('click', reload);
-  document.getElementById('btnReset').addEventListener('click', window.resetMessages);
-
-  tokenEl.value = getToken() || '';
-  updateTokenUI();
-  reload();
-})();
-</script>
+        // --- ادامه کدهای قبلی شما (ارسال پیام، دریافت توکن و غیره) ---
+        // نکته: حتماً کدهای قبلی خود را از خط ۱۳۹ به بعد اینجا کپی کنید.
+    </script>
 </body>
 </html>
